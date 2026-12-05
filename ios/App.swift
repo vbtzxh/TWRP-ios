@@ -4,7 +4,7 @@ import WebKit
 final class WebViewController: UIViewController {
     private let webView = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var prefersStatusBarHidden: Bool { true }
 
     override func loadView() {
         webView.isOpaque = false
