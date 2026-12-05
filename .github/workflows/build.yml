@@ -1,0 +1,42 @@
+name: Build IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile app
+        run: |
+          set -euo pipefail
+          APP=build/Payload/TestApp.app
+          mkdir -p "$APP"
+          xcrun --sdk iphoneos swiftc \
+            -target arm64-apple-ios15.0 \
+            -parse-as-library -O \
+            ios/App.swift -o "$APP/TestApp"
+          cp ios/Info.plist "$APP/Info.plist"
+          cp index.html "$APP/index.html"
+          sips -z 120 120 ios/icon.png --out "$APP/AppIcon60x60@2x.png"
+          sips -z 180 180 ios/icon.png --out "$APP/AppIcon60x60@3x.png"
+          sips -z 152 152 ios/icon.png --out "$APP/AppIcon76x76@2x~ipad.png"
+          plutil -lint "$APP/Info.plist"
+
+      - name: Package IPA
+        run: |
+          cd build
+          zip -qr TestApp.ipa Payload
+          unzip -l TestApp.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TestApp-unsigned-ipa
+          path: build/TestApp.ipa
+          if-no-files-found: error
