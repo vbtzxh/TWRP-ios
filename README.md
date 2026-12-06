@@ -1,1 +1,53 @@
-# testApp
+# TWRP for iPhone
+
+A pixel-faithful **Team Win Recovery Project** look-alike that runs as a real iPhone / iPad app. It is a joke recovery: every button, log and terminal is simulated and nothing on your device is touched.
+
+<p align="center">
+  <img src="docs/boot.png" width="19%" alt="Boot screen">
+  <img src="docs/main.png" width="19%" alt="Main menu">
+  <img src="docs/install.png" width="19%" alt="Install">
+  <img src="docs/log.png" width="19%" alt="Backup log">
+  <img src="docs/settings.png" width="19%" alt="Settings">
+</p>
+
+## Features
+
+- Apple-style **boot sequence** with a verbose kernel log (toggle *Verbose boot* in Settings)
+- TWRP **main menu** in the real order: Install, Wipe, Backup, Restore, Mount, Settings, Advanced, Reboot
+- **Status bar** like the real recovery: CPU frequency and temperature (random numbers), clock, and your **real iPhone battery level**
+- Install, Backup, Restore and Wipe flows with swipe-to-confirm sliders and a live log
+- Fake terminal (`ls`, `whoami`, `uname`, `getprop`, ...)
+- Screen lock after 5 seconds of inactivity
+- Works fully offline: the whole app is one file, `index.html`
+
+## Screens
+
+| Main menu | Install | Restore | Backup log |
+|---|---|---|---|
+| <img src="docs/main.png" width="200"> | <img src="docs/install.png" width="200"> | <img src="docs/restore.png" width="200"> | <img src="docs/log.png" width="200"> |
+
+## Get the IPA
+
+1. Open the **Actions** tab and pick the latest **Build IPA** run on `main`.
+2. Download the **TestApp-unsigned-ipa** artifact and unzip it to get `TestApp.ipa`.
+3. Install it with [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io) or TrollStore. The IPA is unsigned, so Sideloadly and AltStore sign it with your Apple ID.
+
+You can also run the workflow yourself with **Run workflow**.
+
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The entire app (UI, logic, icons) |
+| `ios/App.swift` | Small iOS shell: shows `index.html` full screen and sends the battery level to the status bar |
+| `ios/Info.plist` | App name, bundle ID, iOS 15+ |
+| `ios/icon.png` | App icon |
+| `.github/workflows/build.yml` | Builds the unsigned IPA on a macOS runner |
+
+## Try it in a browser
+
+Open `index.html` in any browser. On desktop, the battery shows if your browser supports it.
+
+## Credits
+
+Made by **Vsak Tech**. TWRP is a trademark of Team Win; this project is an unofficial parody and is not affiliated with them.

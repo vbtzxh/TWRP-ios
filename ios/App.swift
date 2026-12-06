@@ -22,6 +22,21 @@ final class WebViewController: UIViewController {
             fatalError("index.html is missing from the app bundle")
         }
         webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        for name in [UIDevice.batteryLevelDidChangeNotification, UIDevice.batteryStateDidChangeNotification] {
+            NotificationCenter.default.addObserver(self, selector: #selector(pushBattery), name: name, object: nil)
+        }
+        Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in self?.pushBattery() }
+    }
+
+    /// Sends the real iPhone battery level to the page's status bar.
+    @objc private func pushBattery() {
+        let level = UIDevice.current.batteryLevel
+        guard level >= 0 else { return } // -1 on the simulator
+        let state = UIDevice.current.batteryState
+        let charging = state == .charging || state == .full
+        webView.evaluateJavaScript("window.__native=true;window.setBat&&window.setBat(\(Int(level * 100)),\(charging))")
     }
 }
 
