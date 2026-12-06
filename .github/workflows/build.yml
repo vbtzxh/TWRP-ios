@@ -16,12 +16,12 @@ jobs:
       - name: Compile app
         run: |
           set -euo pipefail
-          APP=build/Payload/TestApp.app
+          APP=build/Payload/TWRP.app
           mkdir -p "$APP"
           xcrun --sdk iphoneos swiftc \
             -target arm64-apple-ios15.0 \
             -parse-as-library -O \
-            ios/App.swift -o "$APP/TestApp"
+            ios/App.swift -o "$APP/TWRP"
           cp ios/Info.plist "$APP/Info.plist"
           cp index.html "$APP/index.html"
           sips -z 120 120 ios/icon.png --out "$APP/AppIcon60x60@2x.png"
@@ -32,11 +32,11 @@ jobs:
       - name: Package IPA
         run: |
           cd build
-          zip -qr TestApp.ipa Payload
-          unzip -l TestApp.ipa
+          zip -qr TWRP-Unsigned-v1.1.ipa Payload
+          unzip -l TWRP-Unsigned-v1.1.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TestApp-unsigned-ipa
-          path: build/TestApp.ipa
+          name: TWRP-Unsigned-v1.1
+          path: build/TWRP-Unsigned-v1.1.ipa
           if-no-files-found: error

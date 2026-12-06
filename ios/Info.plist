@@ -5,10 +5,10 @@
   <key>CFBundleName</key><string>TWRP</string>
   <key>CFBundleDisplayName</key><string>TWRP</string>
   <key>CFBundleIdentifier</key><string>com.vbtzxh.testapp</string>
-  <key>CFBundleExecutable</key><string>TestApp</string>
+  <key>CFBundleExecutable</key><string>TWRP</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleShortVersionString</key><string>1.1</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
   <key>MinimumOSVersion</key><string>15.0</string>

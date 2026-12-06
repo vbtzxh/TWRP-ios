@@ -34,7 +34,7 @@ A pixel-faithful **Team Win Recovery Project** look-alike that runs as a real iP
 ## Get the IPA
 
 1. Open the **Actions** tab and pick the latest **Build IPA** run on `main`.
-2. Download the **TestApp-unsigned-ipa** artifact and unzip it to get `TestApp.ipa`.
+2. Download the **TWRP-Unsigned-v1.1** artifact and unzip it to get `TWRP-Unsigned-v1.1.ipa`.
 3. Install it with [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io) or TrollStore. The IPA is unsigned, so Sideloadly and AltStore sign it with your Apple ID.
 
 You can also run the workflow yourself with **Run workflow**.
