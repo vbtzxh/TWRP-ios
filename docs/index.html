@@ -4,182 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TWRP for iPhone</title>
-<meta name="description" content="A pixel-faithful TWRP recovery look-alike that runs as a real iPhone app. Unofficial parody, nothing on your device is touched.">
+<meta name="description" content="A TWRP recovery look-alike that runs as an iPhone app. Unofficial and just for fun, nothing on your phone is changed.">
 <meta property="og:title" content="TWRP for iPhone">
-<meta property="og:description" content="The recovery you know, now an app on your iPhone. Boot sequence, install, backup, terminal and more, all simulated.">
+<meta property="og:description" content="A TWRP recovery look-alike that runs as an iPhone app.">
 <meta property="og:image" content="icon.png">
 <link rel="icon" href="icon.png">
 <style>
-:root{--blue:#0099cc;--blue2:#007aa3;--cy:#00bdfe;--ink:#0b0f14;--bg:#0e1217;--card:#161c24;--line:#242d38;--txt:#e9eef4;--mut:#9aa7b5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:20;background:rgba(14,18,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
-.brand img{width:30px;height:30px;border-radius:8px}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--mut)}
-nav ul a{text-decoration:none}nav ul a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .15s,background .15s}
-.btn:active{transform:scale(.97)}
-.btn.main{background:linear-gradient(180deg,#38c8ff,#0a7bff);color:#fff;box-shadow:0 8px 28px rgba(10,123,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.main:hover{box-shadow:0 10px 36px rgba(10,123,255,.65),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.ghost{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.12)}
-.btn.sm{padding:8px 15px;border-radius:11px;font-size:14px}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 90px;background:radial-gradient(900px 520px at 78% 18%,rgba(0,189,254,.28),transparent 60%),radial-gradient(700px 500px at 5% 80%,rgba(10,90,255,.25),transparent 60%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mut);background:rgba(255,255,255,.04)}
-.pill i{width:8px;height:8px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a}
-h1{font-size:clamp(36px,5.2vw,58px);line-height:1.06;text-wrap:balance;margin:18px 0 16px;letter-spacing:-.025em}
-h1 span{background:linear-gradient(180deg,#7fdcff,#0a8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--mut);max-width:520px;margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.meta{font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 18px}
-.meta b{color:#cfd9e4;font-weight:600}
-/* phone */
-.stage{display:flex;justify-content:center;position:relative}
-.stage::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,189,254,.5),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(30px)}
-.phone{--s:.8;position:relative;width:calc(390px*var(--s) + 22px);padding:11px;border-radius:50px;background:linear-gradient(145deg,#3a4452,#0c1016);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 2px #4a5666,inset 0 0 0 4px #0a0d12;transform:rotate(2.5deg);transition:transform .4s}
-.phone:hover{transform:rotate(0)}
-.screen{position:relative;width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:40px;overflow:hidden;background:#000}
-.screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0}
-.hint{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:13px;color:var(--mut)}
-/* sections */
-section{padding:84px 0}
-.eyebrow{color:var(--cy);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h2{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0 14px;letter-spacing:-.02em}
-.sub{color:var(--mut);max-width:620px;margin:0 0 40px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:linear-gradient(180deg,var(--card),#12171e);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#34506a}
-.card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:linear-gradient(180deg,#1e8fd0,#0b4bd1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
-/* gallery */
-.rail{display:flex;gap:18px;overflow-x:auto;padding:6px 20px 28px;margin:0 -20px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#2c3a4a transparent}
-.shot{flex:0 0 auto;width:230px;scroll-snap-align:center;text-align:center}
-.shot img{width:230px;height:auto;aspect-ratio:390/844;border-radius:28px;border:1px solid #2b3644;box-shadow:0 18px 40px rgba(0,0,0,.5);background:#000}
-.shot span{display:block;margin-top:12px;font-size:14px;color:var(--mut)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{position:relative;padding:26px 24px 24px;background:var(--card);border:1px solid var(--line);border-radius:20px;counter-increment:s}
-.step::before{content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(180deg,#38c8ff,#0a7bff);box-shadow:0 6px 16px rgba(10,123,255,.5)}
-.step h3{margin:6px 0 6px;font-size:18px}.step p{margin:0;color:var(--mut);font-size:15px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tools a{padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-decoration:none;font-size:14.5px}.tools a:hover{background:rgba(255,255,255,.1)}
-/* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px}
-summary{cursor:pointer;padding:17px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--cy);font-size:22px;line-height:1}
-details[open] summary::after{content:"\2212"}details p{margin:0 0 18px;color:var(--mut)}
-/* download band */
-.band{margin:0 0 70px;border-radius:30px;padding:54px 30px;text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(255,255,255,.35),transparent 70%),linear-gradient(180deg,#25bdff,#0a5cff);box-shadow:0 30px 70px rgba(10,92,255,.35)}
-.band img{width:96px;height:96px;border-radius:22px;margin:0 auto 18px;box-shadow:0 14px 34px rgba(0,30,120,.5)}
-.band h2{margin:0 0 8px}.band p{margin:0 0 24px;color:rgba(255,255,255,.88)}
-.band .btn{background:#fff;color:#0a4fd6;box-shadow:0 10px 30px rgba(0,30,120,.35)}
-footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:13.5px}
-footer p{margin:6px 0;max-width:760px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.lead{margin-left:auto;margin-right:auto}.cta,.meta{justify-content:center}.stage{margin-top:26px;padding-bottom:34px}
- .grid,.steps{grid-template-columns:1fr 1fr}nav ul{display:none}}
-@media(max-width:560px){.grid,.steps{grid-template-columns:1fr}.phone{--s:.68}.hero{padding-top:40px}section{padding:62px 0}.step{margin-top:14px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+:root{--blue:#0099cc;--bar:#0075a4;--bg:#1a1a1a;--btn:#616161;--btn2:#757575;--txt:#e6e6e6;--mut:#a0a0a0;--line:#333}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.65 "Roboto Condensed","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif}
+a{color:var(--blue)}
+.status{background:var(--bar);color:#fff;font-size:13px;display:grid;grid-template-columns:1fr auto 1fr;padding:5px 18px}
+.status span:last-child{text-align:right}
+header.top{background:var(--blue);color:#fff;padding:14px 18px}
+header.top .in{max-width:944px;margin:0 auto;display:flex;align-items:center;gap:16px}
+header.top img{width:46px;height:46px;border-radius:10px}
+header.top b{display:block;font-size:22px;font-weight:600;line-height:1.2}
+header.top small{font-size:14px;font-weight:300}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-size:18px;padding:14px 26px;margin:0 10px 12px 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:var(--btn2)}
+.btn.blue{background:var(--blue)}.btn.blue:hover{background:#17b0e6}
+.hero{display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:start;padding:46px 0 30px}
+h1{font-size:34px;line-height:1.2;margin:0 0 14px;font-weight:600}
+.hero p{margin:0 0 14px;max-width:520px}
+.note{color:var(--mut);font-size:15px;margin-top:6px}
+.phone{width:330px;max-width:100%;border:3px solid #3b3b3b;border-radius:34px;padding:8px;background:#000}
+.screen{position:relative;width:100%;aspect-ratio:390/844;border-radius:26px;overflow:hidden;background:#000}
+.screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.cap{font-size:14px;color:var(--mut);text-align:center;margin-top:8px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 16px;font-weight:600;color:#fff}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin:0;padding:0;list-style:none}
+.list li{padding:6px 0}.list b{color:#fff;font-weight:600}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px}
+.shots figure{margin:0;flex:0 0 auto;width:190px}
+.shots img{width:190px;aspect-ratio:390/844;border-radius:16px;border:2px solid #333;background:#000}
+.shots figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+ol{padding-left:22px;margin:0 0 10px}ol li{margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:2px 0}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:#fff}
+details p{margin:0 0 14px;color:#cfcfcf}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--mut);font-size:14px}
+footer p{margin:5px 0;max-width:720px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:30px}.phone{margin:0 auto}.list{grid-template-columns:1fr}h1{font-size:29px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><img src="icon.png" alt="">TWRP for iPhone</a>
-  <ul><li><a href="#features">Features</a></li><li><a href="#screens">Screens</a></li><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn main sm" href="https://github.com/vbtzxh/TWRP-ios/releases/download/TWRP/TestApp.ipa">Download IPA</a>
-</div></nav>
+<div class="status"><span id="cpu">CPU: -- °C</span><span id="clk">--:--</span><span id="bat">Battery: --</span></div>
+<header class="top"><div class="in"><img src="icon.png" alt=""><div><b>TWRP for iPhone</b><small>Version 1.1</small></div></div></header>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="pill"><i></i>Version 1.1 · iOS 15+</span>
-    <h1>The recovery you know,<br><span>now on your iPhone.</span></h1>
-    <p class="lead">A pixel-faithful TWRP look-alike that runs as a real app. Boot it, flash zips, back up, open the terminal. Everything is simulated, so nothing on your phone is touched.</p>
-    <div class="cta">
-      <a class="btn main" href="https://github.com/vbtzxh/TWRP-ios/releases/download/TWRP/TestApp.ipa">&#8681; Download the IPA</a>
-      <a class="btn ghost" href="https://github.com/vbtzxh/TWRP-ios">View on GitHub</a>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>A TWRP recovery screen that runs as an iPhone app.</h1>
+      <p>I made it for fun. You can open the menus, run an install or a backup and type in the terminal, but it is all pretend. Nothing on your phone gets changed.</p>
+      <p>The phone on this page is the real app, so go ahead and tap around.</p>
+      <p>
+        <a class="btn blue" href="https://github.com/vbtzxh/TWRP-ios/releases/download/TWRP/TestApp.ipa">Download IPA</a><a class="btn" href="https://github.com/vbtzxh/TWRP-ios">GitHub</a>
+      </p>
+      <p class="note">Needs iOS 15 or newer. The IPA is unsigned, see below for how to install it.</p>
     </div>
-    <div class="meta"><span><b>Free</b> &amp; open source</span><span><b>Works offline</b></span><span><b>Unsigned</b> IPA, sideload it</span></div>
-  </div>
-  <div class="stage">
-    <div class="phone">
-      <div class="screen"><iframe src="demo.html" title="Live demo of the TWRP app" loading="lazy"></iframe></div>
-      <div class="hint">This is the real app. Tap around.</div>
+    <div>
+      <div class="phone"><div class="screen"><iframe src="demo.html" title="The TWRP app running" loading="lazy"></iframe></div></div>
+      <div class="cap">The real app, running right here</div>
     </div>
   </div>
-</div></header>
 
-<section id="features"><div class="wrap">
-  <div class="reveal"><div class="eyebrow">Features</div><h2>Looks real. Feels real.</h2>
-  <p class="sub">Built to match the recovery you remember, from the boot log to the cut-corner buttons.</p></div>
-  <div class="grid">
-    <div class="card reveal"><div class="ic">⏻</div><h3>Boot sequence</h3><p>An Apple-style startup with a verbose kernel log you can turn off in Settings.</p></div>
-    <div class="card reveal"><div class="ic">▦</div><h3>The real menu</h3><p>Install, Wipe, Backup, Restore, Mount, Settings, Advanced and Reboot, in the right order.</p></div>
-    <div class="card reveal"><div class="ic">▤</div><h3>Live status bar</h3><p>CPU, clock and your actual iPhone battery level, right at the top like the original.</p></div>
-    <div class="card reveal"><div class="ic">⇥</div><h3>Swipe to confirm</h3><p>Install, restore and wipe flows with the swipe slider and a streaming log.</p></div>
-    <div class="card reveal"><div class="ic">&gt;_</div><h3>Fake terminal</h3><p>ls, df, free, uptime, getprop, ps, reboot and more. Type help to see them all.</p></div>
-    <div class="card reveal"><div class="ic">▣</div><h3>File manager</h3><p>Add and delete files and folders in the pretend /sdcard. Your changes are remembered.</p></div>
-    <div class="card reveal"><div class="ic">ℹ</div><h3>Device info</h3><p>Model, kernel, RAM, partitions, battery and uptime on one screen.</p></div>
-    <div class="card reveal"><div class="ic">◐</div><h3>Themes &amp; brightness</h3><p>Switch the accent between blue, green, red, orange and purple, and dim the screen.</p></div>
-    <div class="card reveal"><div class="ic">✈</div><h3>Fully offline</h3><p>The whole app is one HTML file wrapped in a tiny native shell. No accounts, no network.</p></div>
-  </div>
-</div></section>
+  <section>
+    <h2>What's in it</h2>
+    <ul class="list">
+      <li><b>Boot screen.</b> An Apple startup with a kernel log. You can turn the log off in Settings.</li>
+      <li><b>The TWRP menu.</b> Install, Wipe, Backup, Restore, Mount, Settings, Advanced, Reboot.</li>
+      <li><b>Status bar.</b> A CPU temperature (made up), the clock and your real battery level.</li>
+      <li><b>Swipe to confirm.</b> Install, restore and wipe use the slider and print a log.</li>
+      <li><b>Terminal.</b> ls, df, free, uptime, ps, getprop and a few more. Type help.</li>
+      <li><b>File manager.</b> Add and delete files and folders in the pretend /sdcard. It remembers them.</li>
+      <li><b>Device info.</b> Model, kernel, RAM, partitions and uptime.</li>
+      <li><b>Themes and brightness.</b> Five accent colors and a dimmer, in Settings.</li>
+      <li><b>Works offline.</b> The whole thing is one HTML file in a small iOS wrapper.</li>
+    </ul>
+  </section>
 
-<section id="screens" style="background:linear-gradient(180deg,transparent,rgba(0,153,204,.07),transparent)"><div class="wrap">
-  <div class="reveal"><div class="eyebrow">Screens</div><h2>A quick look around.</h2>
-  <p class="sub">Swipe through a few of the screens.</p></div>
-  <div class="rail reveal">
-    <figure class="shot" style="margin:0"><img src="shots/boot.webp" alt="Boot screen" loading="lazy"><span>Boot</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/main.webp" alt="Main menu" loading="lazy"><span>Main menu</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/install.webp" alt="Install" loading="lazy"><span>Install</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/backup.webp" alt="Backup log" loading="lazy"><span>Backup</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/restore.webp" alt="Restore" loading="lazy"><span>Restore</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/advanced.webp" alt="Advanced" loading="lazy"><span>Advanced</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/info.webp" alt="Device info" loading="lazy"><span>Device info</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/settings.webp" alt="Settings" loading="lazy"><span>Settings</span></figure>
-    <figure class="shot" style="margin:0"><img src="shots/files.webp" alt="File manager" loading="lazy"><span>File manager</span></figure>
-  </div>
-</div></section>
+  <section>
+    <h2>Screens</h2>
+    <div class="shots">
+      <figure><img src="shots/boot.webp" alt="Boot screen" loading="lazy"><figcaption>Boot</figcaption></figure>
+      <figure><img src="shots/main.webp" alt="Main menu" loading="lazy"><figcaption>Main menu</figcaption></figure>
+      <figure><img src="shots/install.webp" alt="Install screen" loading="lazy"><figcaption>Install</figcaption></figure>
+      <figure><img src="shots/backup.webp" alt="Backup log" loading="lazy"><figcaption>Backup</figcaption></figure>
+      <figure><img src="shots/restore.webp" alt="Restore screen" loading="lazy"><figcaption>Restore</figcaption></figure>
+      <figure><img src="shots/advanced.webp" alt="Advanced menu" loading="lazy"><figcaption>Advanced</figcaption></figure>
+      <figure><img src="shots/info.webp" alt="Device info" loading="lazy"><figcaption>Device info</figcaption></figure>
+      <figure><img src="shots/settings.webp" alt="Settings" loading="lazy"><figcaption>Settings</figcaption></figure>
+      <figure><img src="shots/files.webp" alt="File manager" loading="lazy"><figcaption>File manager</figcaption></figure>
+    </div>
+  </section>
 
-<section id="install"><div class="wrap">
-  <div class="reveal"><div class="eyebrow">Install</div><h2>Three steps to get it running.</h2>
-  <p class="sub">The IPA is unsigned, so you install it with a sideloading tool that signs it for you.</p></div>
-  <div class="steps">
-    <div class="step reveal"><h3>Download</h3><p>Tap the download button to get <b>TestApp.ipa</b> on your computer or directly on your iPhone.</p></div>
-    <div class="step reveal"><h3>Sideload</h3><p>Open it with Sideloadly or AltStore, which sign it with your Apple ID. On a supported device, TrollStore installs it permanently.</p></div>
-    <div class="step reveal"><h3>Open TWRP</h3><p>Find the icon on your home screen. If iOS asks, trust the developer under Settings, General, VPN &amp; Device Management.</p></div>
-  </div>
-  <div class="tools reveal"><a href="https://sideloadly.io">Sideloadly</a><a href="https://altstore.io">AltStore</a><a href="https://github.com/opa334/TrollStore">TrollStore</a></div>
-</div></section>
+  <section>
+    <h2>How to install it</h2>
+    <p>The IPA is not signed, so you need a sideloading tool to sign it with your Apple ID.</p>
+    <ol>
+      <li>Download <b>TestApp.ipa</b> with the button above.</li>
+      <li>Open it in <a href="https://sideloadly.io">Sideloadly</a> or <a href="https://altstore.io">AltStore</a>. If your device supports it, <a href="https://github.com/opa334/TrollStore">TrollStore</a> installs it for good.</li>
+      <li>Open the app. If iOS says the developer isn't trusted, go to Settings, General, VPN &amp; Device Management and trust it.</li>
+    </ol>
+    <p class="note">With a free Apple ID, sideloaded apps stop working after 7 days and need to be signed again.</p>
+  </section>
 
-<section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:760px">
-  <div class="reveal"><div class="eyebrow">FAQ</div><h2>Good to know.</h2></div>
-  <details class="reveal"><summary>Is this the real TWRP?</summary><p>No. It's an unofficial, just-for-fun look-alike. It can't flash, back up or wipe anything. Every action is a simulation.</p></details>
-  <details class="reveal"><summary>Will it change or harm my iPhone?</summary><p>No. The app only shows a web page inside a normal iOS app. The only thing it reads is your battery level, for the status bar.</p></details>
-  <details class="reveal"><summary>Why is the IPA unsigned?</summary><p>Signing needs a paid Apple developer account. Sideloading tools sign it with your own Apple ID instead. With a free Apple ID, apps must be re-signed every 7 days.</p></details>
-  <details class="reveal"><summary>Does it need internet?</summary><p>No. The whole app is bundled, so it works in airplane mode.</p></details>
-  <details class="reveal"><summary>Where do my settings and files go?</summary><p>They're saved on your phone only. Deleting the app removes them.</p></details>
-</div></section>
-
-<div class="wrap reveal"><div class="band">
-  <img src="icon.png" alt="TWRP app icon">
-  <h2>Ready to boot into recovery?</h2>
-  <p>Free, open source and about the size of a photo.</p>
-  <a class="btn" href="https://github.com/vbtzxh/TWRP-ios/releases/download/TWRP/TestApp.ipa">&#8681; Download the IPA</a>
-</div></div>
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is this the real TWRP?</summary><p>No. It's an unofficial look-alike. It can't flash, back up or wipe anything.</p></details>
+    <details><summary>Can it hurt my iPhone?</summary><p>No. It's a web page inside a normal app. The only thing it reads is your battery level, for the status bar.</p></details>
+    <details><summary>Does it need internet?</summary><p>No, everything is inside the app.</p></details>
+    <details><summary>Where are my settings and files saved?</summary><p>On your phone only. Deleting the app deletes them.</p></details>
+  </section>
+</main>
 
 <footer><div class="wrap">
-  <p><b>TWRP for iPhone</b> · made by Vsak Tech · <a href="https://github.com/vbtzxh/TWRP-ios">Source on GitHub</a></p>
-  <p>TWRP is a trademark of Team Win. This project is an unofficial parody and isn't affiliated with or endorsed by Team Win. iPhone and iOS are trademarks of Apple Inc.; this project isn't affiliated with Apple either.</p>
+  <p>TWRP for iPhone, made by Vsak Tech. <a href="https://github.com/vbtzxh/TWRP-ios">Source on GitHub</a>.</p>
+  <p>TWRP is a trademark of Team Win. This is an unofficial parody and isn't affiliated with Team Win. iPhone and iOS are trademarks of Apple Inc., and this project isn't affiliated with Apple either.</p>
 </div></footer>
 
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// scale the demo iframe to whatever width the phone has
+function fit(){const s=document.querySelector('.screen'),f=s.querySelector('iframe');f.style.transform='scale('+(s.clientWidth/390)+')'}
+addEventListener('resize',fit);fit();
+// status strip, like the one in the app
+let t=38;const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clk').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');t=Math.max(33,Math.min(48,t+(Math.random()*3-1.5)));$('cpu').textContent='CPU: '+Math.round(t)+' °C'}
+tick();setInterval(tick,2000);
+if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{$('bat').textContent='Battery: '+Math.round(b.level*100)+'%'+(b.charging?'+':'')};u();b.onlevelchange=b.onchargingchange=u}).catch(()=>{});
 </script>
 </body>
 </html>
