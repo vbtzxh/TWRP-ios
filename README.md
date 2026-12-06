@@ -16,7 +16,10 @@ A pixel-faithful **Team Win Recovery Project** look-alike that runs as a real iP
 - TWRP **main menu** in the real order: Install, Wipe, Backup, Restore, Mount, Settings, Advanced, Reboot
 - **Status bar** like the real recovery: blue bar with `CPU: n%` (random), the time, and `Battery: n%` (your **real iPhone battery**)
 - Install, Backup, Restore and Wipe flows with swipe-to-confirm sliders and a live log
-- Fake terminal (`ls`, `whoami`, `uname`, `getprop`, ...)
+- Fake terminal (`ls`, `whoami`, `uname`, `uptime`, `df`, `free`, `mount`, `ps`, `reboot`, `help`, ...)
+- **Device Info** and **Partition Details** screens (Advanced)
+- **Theme colors** (blue, green, red, orange, purple) and a **brightness** dimmer (Settings)
+- **Log** screen that records what you ran during the session
 - Screen lock after 5 seconds of inactivity (can be turned off)
 - **Settings** with working options (status bar items, 24-hour clock, auto-lock, verbose boot)
 - **File Manager** (Settings > File Manager) to add and delete files and folders in the fake `/sdcard`, saved on your device
