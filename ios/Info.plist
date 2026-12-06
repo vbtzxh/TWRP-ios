@@ -4,7 +4,7 @@
 <dict>
   <key>CFBundleName</key><string>TWRP</string>
   <key>CFBundleDisplayName</key><string>TWRP</string>
-  <key>CFBundleIdentifier</key><string>com.vbtzxh.testapp</string>
+  <key>CFBundleIdentifier</key><string>com.vbtzxh.TWRP</string>
   <key>CFBundleExecutable</key><string>TWRP</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
