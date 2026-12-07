@@ -70,6 +70,28 @@ nav{height:calc(52px + env(safe-area-inset-bottom,0px))}
 nav button{padding:14px 40px}
 nav svg{width:24px;height:24px;stroke:#9a9a9a;stroke-width:1.6}
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:50;transition:opacity .2s}
+
+/* --- TWRP slider --- */
+.sl{height:54px;background:#202020;border:2px solid #2e2e2e;padding-left:100px;font:400 17px "Roboto Condensed","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;color:#8d8d8d;letter-spacing:.2px}
+.sl .kn{position:absolute;left:0;top:0;bottom:0;width:94px;background:var(--blue);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.sl .kn svg{width:62px;height:28px;fill:#fff;margin-right:8px;pointer-events:none}
+/* --- TWRP keyboard --- */
+#kb{background:#101010;padding:6px 0 calc(8px + env(safe-area-inset-bottom,0px));-webkit-user-select:none;user-select:none;touch-action:manipulation;font-family:"Roboto Condensed","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif}
+#kb[hidden]{display:none}
+#kb .kr{display:flex;height:54px;padding:0 1px}
+#kb .kr.off{padding:0 5.5%}
+#kb .k{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;color:#e9e9e9;font-size:25px;font-weight:300;border-radius:6px}
+#kb .k.d{background:rgba(255,255,255,.16)}
+#kb .k i{position:absolute;top:3px;left:0;right:0;text-align:center;font-style:normal;font-weight:400;font-size:10.5px;line-height:1;color:#7d7d7d}
+#kb .k.w15{flex-grow:1.5}#kb .k.w5{flex-grow:5}
+#kb .k.fn{color:#8c8c8c;font-size:20px}
+#kb .k svg{width:28px;height:28px;stroke:#9a9a9a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#kb .k.on svg{stroke:#fff}
+#kb .sp{width:92%;height:22px;background:#626262;border-radius:3px}
+#kb .ok{background:var(--blue);margin:3px 4px;border-radius:4px;max-width:60px;flex-grow:1.4}
+#kb .ok svg{stroke:#fff;stroke-width:2.2;width:26px;height:26px}
+.kbopen nav{display:none}.kbopen .con{height:22vh!important}
+input.kbf{border-color:var(--blue)!important}
 </style>
 </head>
 <body>
@@ -113,13 +135,13 @@ let cur='lock',st=[],ctx='',custom=[],unl=false,RUN=0,verbose=true;
 try{const d=JSON.parse(localStorage.getItem('vsak')||'{}');custom=d.custom||[];unl=!!d.unl;verbose=d.vb!==false;if(d.files)files=d.files;Object.assign(cfg,d.cfg||{})}catch(e){}
 function sv(){try{localStorage.setItem('vsak',JSON.stringify({custom,unl,vb:verbose,files,cfg}))}catch(e){}}
 function about(){const a=document.createElement('div');a.className='about';a.innerHTML='Made by <b>Vsak Tech</b>';return a}
-function slider(txt,fn){const s=document.createElement('div');s.className='sl';const l=document.createElement('span');l.textContent=txt;s.appendChild(l);const k=new Image();k.src=KNOB;k.draggable=false;s.appendChild(k);let x0=null,max=0;
+function slider(txt,fn){const s=document.createElement('div');s.className='sl';const l=document.createElement('span');l.textContent=txt;s.appendChild(l);const k=document.createElement('div');k.className='kn';k.innerHTML='<svg viewBox="0 0 62 28"><path d="M0 0l17 14L0 28zM21 0l17 14L21 28zM42 0l17 14L42 28z"/></svg>';s.appendChild(k);let x0=null,max=0;
 k.onpointerdown=e=>{x0=e.clientX;max=s.clientWidth-4-k.clientWidth;k.style.transition='none';k.setPointerCapture(e.pointerId)};
 k.onpointermove=e=>{if(x0===null)return;const v=Math.max(0,Math.min(max,e.clientX-x0));k.style.left=v+'px';l.style.opacity=1-v/max*1.3};
-k.onpointerup=()=>{if(x0===null)return;x0=null;if(parseFloat(k.style.left)>max*.85)fn();else{k.style.transition='left .2s';k.style.left='0px';l.style.opacity=1}};return s}
+k.onpointerup=()=>{if(x0===null)return;x0=null;if(parseFloat(k.style.left||0)>max*.85)fn();else{k.style.transition='left .2s';k.style.left='0px';l.style.opacity=1}};return s}
 function btn(txt,fn,extra){const b=document.createElement('button');b.className='b';b.innerHTML=txt+(extra?'<small>'+extra+'</small>':'');b.onclick=fn;return b}
 function fman(){const w=document.createElement('div');w.className='ed rows';V.appendChild(w);
-function r(){w.innerHTML='<div class="hd">Add file or folder</div><input id="cn" placeholder="Name" autocapitalize="off" autocorrect="off" spellcheck="false"><select id="ct"><option>Folder</option><option>.zip</option></select>';
+function r(){hideKb();w.innerHTML='<div class="hd">Add file or folder</div><input id="cn" placeholder="Name" readonly inputmode="none" data-kb="name" autocomplete="off"><select id="ct"><option>Folder</option><option>.zip</option></select>';
 w.appendChild(btn('Add',()=>{let v=$('#cn').value.trim().replace(/[\/:<>&"']/g,'');if(!v)return;if($('#ct').value==='.zip'){if(!/\.zip$/i.test(v))v+='.zip'}else v=v.replace(/\.zip$/i,'');if(files.includes(v))return;files.push(v);sv();r()}));
 w.insertAdjacentHTML('beforeend','<div class="hd">Files in /sdcard (tap to delete)</div>');
 if(!files.length)w.insertAdjacentHTML('beforeend','<p class="p">No files.</p>');
@@ -130,7 +152,7 @@ function go(id,push=true){if(push&&id!==cur)st.push(cur);cur=id;draw()}
 function back(){if(st.length){cur=st.pop();draw()}}
 const T0=Date.now();
 function menu(){SCR.log={t:'Log',msg:'I:Recovery version 1.1<br>I:Device not encrypted<br>I:Mounting /cache, /data, /system<br>I:Update partition details done'+(LOGH.length?'<br>'+LOGH.map(x=>x.replace(/</g,'&lt;')).join('<br>'):'')};go('log')}
-function draw(){clearInterval(RUN);const s=SCR[cur];V.innerHTML='';V.classList.remove('fade');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;$('#t2').textContent='1.1';
+function draw(){hideKb();clearInterval(RUN);const s=SCR[cur];V.innerHTML='';V.classList.remove('fade');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;$('#t2').textContent='1.1';
 if(s.g){const g=document.createElement('div');g.className='grid';s.g.forEach(n=>g.appendChild(btn(n,()=>go(n.toLowerCase()))));V.appendChild(g);return}
 if(s.sto)V.insertAdjacentHTML('beforeend','<div class="sto">Internal Storage: 61440MB free of 262144MB<div class="pb"><i style="width:77%"></i></div></div>');
 if(s.path)V.insertAdjacentHTML('beforeend','<div class="hd">'+s.path+'</div>');
@@ -162,9 +184,9 @@ const L=(LOG[k]||['Done.']).map(x=>x.replace('__',ctx||'update.zip'));let i=0;
 RUN=setInterval(()=>{if(i>=L.length){clearInterval(RUN);bar.style.width='100%';const r=document.createElement('div');r.className='rows';if(k==='install'||k==='wipe'||k==='restore')r.appendChild(btn('Reboot System',()=>reboot('System')));r.appendChild(btn('Back',()=>{st=[];go('main',false)}));V.appendChild(r);return}
 const m=L[i].match(/^([gyr]):(.*)/),cl=m?m[1]:'',tx=m?m[2]:L[i];c.innerHTML+='<span class="'+cl+'">'+tx.replace(/</g,'&lt;')+'</span>\n';c.scrollTop=1e5;i++;bar.style.width=(i/L.length*100)+'%'},420)}
 function reboot(n){addLog('Reboot to '+n);const d=document.createElement('div');d.className='boot';d.innerHTML='<img src="'+$('#lg').src+'" alt=""><div>'+(n==='Power Off'?'Powering off...':'Rebooting to '+n.toLowerCase()+'...')+'</div>';document.body.appendChild(d);if(n==='Power Off'){setTimeout(()=>{d.innerHTML='<div style="color:#555">Tap to power on</div>';d.onclick=()=>{d.remove();st=[];cur='lock';draw();bootSeq()}},1500);return}setTimeout(()=>{d.remove();st=[];cur='lock';draw();bootSeq()},1600)}
-function term(){V.insertAdjacentHTML('beforeend','<div class="con" style="height:48vh">~ # </div><div class="term"><input id="ti" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type a command"></div>');const c=V.querySelector('.con'),i=$('#ti');
+function term(){V.insertAdjacentHTML('beforeend','<div class="con" style="height:48vh">~ # </div><div class="term"><input id="ti" readonly inputmode="none" data-kb="term" autocomplete="off" placeholder="type a command"></div>');const c=V.querySelector('.con'),i=$('#ti');
 const out={ls:'cache  data  system  sdcard  proc  sys  etc  twres',pwd:'/',whoami:'root',id:'uid=0(root) gid=0(root)',uname:'Linux localhost 4.9.0-twrp #1 SMP PREEMPT aarch64',date:new Date().toString(),'getprop ro.build.version.release':'11',uptime:'up '+Math.floor((Date.now()-T0)/60000)+' min, load average: 0.42, 0.37, 0.30',free:'              total        used        free\nMem:        6291456     4034560     2256896',df:'Filesystem      Size  Used Avail Use% Mounted on\n/dev/block/dm-0 256G  195G   60G  77% /sdcard\n/dev/block/sda1 4.0G  3.1G  900M  78% /system',mount:'/dev/block/dm-0 on /sdcard type f2fs (rw)\n/dev/block/sda1 on /system type ext4 (ro)',ps:'  PID TTY          TIME CMD\n    1 ?        00:00:01 init\n  212 ?        00:00:03 recovery\n  340 pts/0    00:00:00 sh','getprop ro.product.model':'iPhone','cat /proc/version':'Linux version 4.9.0-twrp (build@twrp) (gcc 4.9) #1 SMP PREEMPT',help:'ls pwd whoami id uname date getprop uptime free df mount ps reboot clear'};
-i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();i.value='';if(v==='clear'){c.textContent='~ # ';return}if(v==='reboot'){reboot('System');return}c.textContent+=v+'\n'+(out[v]??(v?'/sbin/sh: '+v+': not found':''))+'\n~ # ';c.scrollTop=1e5}}
+openKb(i);i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();i.value='';if(v==='clear'){c.textContent='~ # ';return}if(v==='reboot'){reboot('System');return}c.textContent+=v+'\n'+(out[v]??(v?'/sbin/sh: '+v+': not found':''))+'\n~ # ';c.scrollTop=1e5}}
 const VB=`iBoot for t8110, Copyright 2007-2023, Apple Inc.
 Built by iBoot-10151.121.1 on Apr 12 2024
 Entering recovery mode, starting command prompt
@@ -214,6 +236,40 @@ function cp(){cpuV=Math.max(4,Math.min(65,cpuV+(Math.random()*16-8)));cpu.textCo
 function sbat(){const v=lv===null?80:lv;bp.textContent=cfg.bat?'Battery: '+Math.round(v)+'%'+(chg?'+':''):''}
 window.setBat=(l,c)=>{lv=l;chg=!!c;sbat()};
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{if(window.__native)return;setBat(b.level*100,b.charging)};b.onlevelchange=b.onchargingchange=u;u()}).catch(()=>{});
+
+// ---- TWRP on-screen keyboard (replaces the iOS keyboard for text fields) ----
+const KB=document.createElement('div');KB.id='kb';KB.hidden=true;$('#app').insertBefore(KB,document.querySelector('nav'));
+let kbEl=null,kbL=0,kbShift=false;
+const KL=[
+ {r:[['qwertyuiop','1234567890'],['asdfghjkl','@#$%&*-+_'],['zxcvbnm','!"\':;/?']]},
+ {r:[['1234567890',''],['@#$%&-+()/',''],['*"\':;!?','']]}];
+const I_SHIFT='<svg viewBox="0 0 28 28"><path d="M14 4L4 15h6v5h8v-5h6z"/><path d="M10 24h8"/></svg>';
+const I_BACK='<svg viewBox="0 0 28 28" style="width:34px"><path d="M10 6h14v16H10L3 14z"/><path d="M13 10l8 8M21 10l-8 8"/></svg>';
+const I_OK='<svg viewBox="0 0 28 28"><path d="M5 15l6 6L23 8"/></svg>';
+function kbDraw(){const L=KL[kbL];let h='';
+ L.r.forEach((row,ri)=>{h+='<div class="kr'+(ri===1&&kbL===0?' off':'')+(ri===1&&kbL===1?' off':'')+'">';
+  if(ri===2)h+='<div class="k w15 fn'+(kbShift?' on':'')+'" data-a="shift">'+(kbL===0?I_SHIFT:'\\')+'</div>';
+  [...row[0]].forEach((c,ci)=>{const ch=(kbL===0&&kbShift)?c.toUpperCase():c;const hint=row[1]?row[1][ci]:'';h+='<div class="k" data-c="'+ch.replace(/"/g,'&quot;')+'"'+(hint?' data-h="'+hint.replace(/"/g,'&quot;')+'"':'')+'>'+(hint?'<i>'+hint+'</i>':'')+ch+'</div>'});
+  if(ri===2)h+='<div class="k w15" data-a="back">'+I_BACK+'</div>';
+  h+='</div>'});
+ h+='<div class="kr"><div class="k w15 fn" data-a="layer">'+(kbL?'ABC':'?123')+'</div><div class="k" data-c="/">/</div><div class="k w5" data-c=" "><div class="sp"></div></div><div class="k" data-c=".">.</div><div class="k ok" data-a="ok">'+I_OK+'</div></div>';
+ KB.innerHTML=h}
+function kbType(ch){if(!kbEl)return;kbEl.value+=ch;kbEl.dispatchEvent(new Event('input',{bubbles:true}));if(kbShift){kbShift=false;kbDraw()}}
+function kbBack(){if(!kbEl)return;kbEl.value=kbEl.value.slice(0,-1);kbEl.dispatchEvent(new Event('input',{bubbles:true}))}
+function kbAct(a){if(a==='shift'&&kbL===0){kbShift=!kbShift;kbDraw()}else if(a==='shift'){kbType('\\')}else if(a==='back')kbBack();else if(a==='layer'){kbL^=1;kbShift=false;kbDraw()}
+ else if(a==='ok'){if(kbEl&&kbEl.dataset.kb==='term')kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
+let kbT=0,kbR=0,kbLong=false;
+KB.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)return;e.preventDefault();k.classList.add('d');kbLong=false;clearTimeout(kbT);clearInterval(kbR);
+ if(k.dataset.a==='back'){kbBack();kbT=setTimeout(()=>{kbR=setInterval(kbBack,70)},420)}
+ else if(k.dataset.h){kbT=setTimeout(()=>{kbLong=true;kbType(k.dataset.h)},380)}});
+function kbUp(e){clearTimeout(kbT);clearInterval(kbR);const k=e.target.closest&&e.target.closest('.k');KB.querySelectorAll('.d').forEach(x=>x.classList.remove('d'));if(!k||e.type==='pointercancel')return;
+ if(k.dataset.a&&k.dataset.a!=='back')kbAct(k.dataset.a);else if(k.dataset.c!==undefined&&!kbLong)kbType(k.dataset.c)}
+KB.addEventListener('pointerup',kbUp);KB.addEventListener('pointercancel',kbUp);
+function openKb(el){kbEl=el;kbL=0;kbShift=false;kbDraw();KB.hidden=false;$('#app').classList.add('kbopen');document.querySelectorAll('input.kbf').forEach(x=>x.classList.remove('kbf'));el.classList.add('kbf');setTimeout(()=>el.scrollIntoView({block:'nearest'}),30)}
+function hideKb(){if(KB.hidden&&!kbEl)return;KB.hidden=true;$('#app').classList.remove('kbopen');if(kbEl)kbEl.classList.remove('kbf');kbEl=null}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('input[data-kb]');if(t)openKb(t)});
+document.addEventListener('pointerdown',e=>{if(!KB.hidden&&!KB.contains(e.target)&&!(e.target.closest&&e.target.closest('input[data-kb]')))hideKb()},true);
+
 applyCfg();tick();cp();sbat();setInterval(tick,1000);setInterval(cp,2000);
 draw();bootSeq();idle();
 </script>
