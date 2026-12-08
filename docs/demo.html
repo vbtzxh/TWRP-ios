@@ -211,8 +211,8 @@ const fmtS=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.roun
 const fmtD=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const IC={d:'<svg viewBox="0 0 24 24"><path d="M2 5h7l2 2h11v12H2z" fill="#8a8a8a"/></svg>',z:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#1b9dd9"/></svg>',i:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#6c8cff"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#9a9a9a"/></svg>',lk:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#bdbdbd"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#bdbdbd" stroke-width="2"/></svg>'};
 function brUp(){if(['install','imgsel','files'].includes(cur)&&bp!==ROOT){bp=bp.replace(/\/[^\/]+$/,'')||ROOT;draw();return true}return false}
-const needPass=e=>fsx.lock[e.full]&&!unlk.has(e.full);
-function unlockThen(e,fn){if(needPass(e))passPrompt('Enter Passcode','"'+e.n+'" is locked. Enter its passcode to continue.',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',()=>{unlk.add(e.full);fn()});else fn()}
+const needPass=e=>fsx.lock[e.full]&&(e.t!=='d'||!unlk.has(e.full));
+function unlockThen(e,fn){if(needPass(e))passPrompt('Enter Passcode','"'+e.n+'" is locked. Enter its passcode to continue.',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',()=>{if(e.t==='d')unlk.add(e.full);fn()});else fn()}
 function cmp(a,b){if((a.t==='d')!==(b.t==='d'))return a.t==='d'?-1:1;let r=srt==='name'?a.n.localeCompare(b.n,undefined,{sensitivity:'base'}):srt==='date'?a.d-b.d:a.s-b.s;if(!r)r=a.n.localeCompare(b.n);return asc?r:-r}
 function renderBrowser(mode){V.classList.add('bro');
  const bar=el('div','brs');[['name','Name'],['date','Date'],['size','Size']].forEach(([k,l])=>bar.appendChild(btn((srt===k?'<i class="tri">'+(asc?'\u25B2':'\u25BC')+'</i>':'')+l,()=>{if(srt===k)asc=!asc;else{srt=k;asc=true}draw()})));
@@ -236,7 +236,7 @@ function renderBrowser(mode){V.classList.add('bro');
 function passPrompt(title,msg,check,ok){SCR.pass={t:title,sub:()=>'',fn:()=>passView(msg,check,ok)};go('pass')}
 function passView(msg,check,ok){V.classList.add('bro');V.insertAdjacentHTML('beforeend','<p class="p" id="pm"></p><input id="pw" readonly inputmode="none" data-kb="pass" data-layer="1" autocomplete="off" placeholder="Passcode"><p class="perr" id="pe"></p>');$('#pm').textContent=msg;const i=$('#pw');openKb(i);
  i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value,r=check(v);if(r){$('#pe').textContent=r;i.value='';return}back();ok(v)}}
-function setPass(e,after){passPrompt('Set Passcode','Choose a passcode for "'+e.n+'" (at least 4 characters).',v=>v.length<4?'Use at least 4 characters':'',p1=>passPrompt('Confirm Passcode','Enter the same passcode again.',v=>v===p1?'':'Passcodes do not match',()=>{fsx.lock[e.full]=hp(p1);unlk.add(e.full);sv();addLog('Passcode set on '+e.full);after()}))}
+function setPass(e,after){passPrompt('Set Passcode','Choose a passcode for "'+e.n+'" (at least 4 characters).',v=>v.length<4?'Use at least 4 characters':'',p1=>passPrompt('Confirm Passcode','Enter the same passcode again.',v=>v===p1?'':'Passcodes do not match',()=>{fsx.lock[e.full]=hp(p1);sv();addLog('Passcode set on '+e.full);after()}))}
 const askCur=(e,fn)=>passPrompt('Current Passcode','Enter the current passcode for "'+e.n+'".',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',fn);
 function itemOpts(e){cio=e;SCR.iopts={t:'File Options',sub:()=>cio.n,fn:optsView};go('iopts')}
 function optsView(){const e=cio,lk=!!fsx.lock[e.full];
@@ -307,7 +307,7 @@ function go(id,push=true){if(push&&id!==cur)st.push(cur);cur=id;draw()}
 function back(nc){if(brUp())return;if(st.length){if(cur==='zipinfo'&&!nc&&qNew){q.pop();qNew=false}cur=st.pop();draw()}}
 const T0=Date.now();
 function menu(){SCR.log={t:'Log',msg:'I:Recovery version 1.1<br>I:Device not encrypted<br>I:Mounting /cache, /data, /system<br>I:Update partition details done'+(LOGH.length?'<br>'+LOGH.map(x=>x.replace(/</g,'&lt;')).join('<br>'):'')};go('log')}
-function draw(){hideKb();clearInterval(RUN);if(cur==='main'){bp=ROOT;q=[];qNew=false}const s=SCR[cur];V.innerHTML='';V.classList.remove('fade','bro');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;const sb=typeof s.sub==='function'?s.sub():s.sub;$('#t2').textContent=sb||'1.1';$('#t2').classList.remove('fail');
+function draw(){hideKb();clearInterval(RUN);if(cur==='main'){bp=ROOT;q=[];qNew=false;unlk.clear()}const s=SCR[cur];V.innerHTML='';V.classList.remove('fade','bro');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;const sb=typeof s.sub==='function'?s.sub():s.sub;$('#t2').textContent=sb||'1.1';$('#t2').classList.remove('fail');
 if(s.g){const g=document.createElement('div');g.className='grid';s.g.forEach(n=>g.appendChild(btn(n,()=>go(n.toLowerCase()))));V.appendChild(g);return}
 if(s.fn){s.fn(s);return}
 if(s.sto)V.insertAdjacentHTML('beforeend','<div class="sto">Internal Storage: 61440MB free of 262144MB<div class="pb"><i style="width:77%"></i></div></div>');

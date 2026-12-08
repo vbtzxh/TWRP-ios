@@ -17,7 +17,7 @@ A pixel-faithful **Team Win Recovery Project** look-alike that runs as a real iP
 - TWRP **main menu** in the real order: Install, Wipe, Backup, Restore, Mount, Settings, Advanced, Reboot
 - **Status bar** like the real recovery: blue bar with `CPU: n%` (random), the time, and `Battery: n%` (your **real iPhone battery**)
 - A **zip file browser** like the real one: a pretend /sdcard with lots of random files, Name/Date/Size sorting, a queue of up to 10 zips, and a different log for every zip (bad zips fail)
-- **Passcode locks** for zips and folders, set in Settings > File Manager; the install picker asks for the code
+- **Passcode locks** for zips and folders, set in Settings > File Manager; opening or installing a locked file asks for the code every time
 - Install, Backup, Restore and Wipe flows with the blue-arrow **swipe slider** and a live log
 - A **TWRP-style on-screen keyboard** (number hints above the keys, long-press for the hint, `?123` page) for the terminal and file manager
 - Fake terminal (`ls`, `whoami`, `uname`, `uptime`, `df`, `free`, `mount`, `ps`, `reboot`, `help`, ...)
