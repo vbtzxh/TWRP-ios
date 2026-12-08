@@ -92,6 +92,39 @@ nav svg{width:24px;height:24px;stroke:#9a9a9a;stroke-width:1.6}
 #kb .ok svg{stroke:#fff;stroke-width:2.2;width:26px;height:26px}
 .kbopen nav{display:none}.kbopen .con{height:22vh!important}
 input.kbf{border-color:var(--blue)!important}
+
+/* --- file browser, zip screens, passcodes --- */
+#view.bro{display:flex;flex-direction:column;overflow:hidden;padding-bottom:12px}
+.brs{display:flex;gap:10px;margin-bottom:4px}
+.brs .b{flex:1;height:34px;font-size:15px;padding:0 12px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.tri{font-style:normal;font-size:9px;margin-right:8px}
+.brp{color:var(--blue);font-size:14px;margin:8px 0 4px;word-break:break-all}
+.brl{flex:1;min-height:0;overflow-y:auto;border-top:1px solid #333;margin-right:-8px;padding-right:8px;-webkit-overflow-scrolling:touch}
+.brl::-webkit-scrollbar{width:4px}.brl::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+.bri{display:flex;align-items:center;gap:12px;height:44px;border-bottom:1px solid #333;color:#e6e6e6;font-size:17px;cursor:pointer}
+.bri:active{background:rgba(255,255,255,.07)}
+.bri .ic{width:22px;height:22px;flex:none}.bri .ic svg,.bri .lki svg{width:100%;height:100%;display:block}
+.bri .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bri .mt{color:#8a8a8a;font-size:13px;flex:none}.bri .lki{width:16px;height:16px;flex:none}
+.bri .opt{background:none;border:0;color:#9a9a9a;font-size:22px;padding:0 4px;line-height:1;cursor:pointer}
+.emp{color:#8a8a8a;padding:20px 0;text-align:center}
+.btm2{display:flex;gap:14px;margin-top:12px}
+.btm2 .b{flex:1;height:50px;font-size:16px;padding:0 8px;display:flex;align-items:center;justify-content:center;text-align:center}
+.btm{margin-top:auto}.btm .sl{margin-top:14px}
+.wrn{color:var(--blue);text-align:center;font-size:15px;line-height:1.7;margin:6px 0 14px}
+.pc{text-align:center;margin:0 0 14px}
+.kv2{margin:8px 0}.kv2 b{display:block;color:var(--blue);font-weight:400;font-size:14px}.kv2 span{font-size:17px;word-break:break-all}
+.cb{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#d7d7d7;cursor:pointer}
+.cb .bx{width:20px;height:20px;border:2px solid #8a8a8a;border-radius:3px;flex:none;position:relative}
+.cb.on .bx{background:var(--blue);border-color:var(--blue)}
+.cb.on .bx::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pbar{height:6px;background:#333;margin-bottom:10px}.pbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.con.run{flex:1;min-height:0;height:auto!important;background:transparent;border:0;border-top:1px solid #777;border-bottom:1px solid #777;padding:8px 0;font-size:11.5px;line-height:1.4;overflow-y:auto;white-space:pre-wrap}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2c2c2c;font-size:16px}
+.kv b{color:var(--blue);font-weight:400}.kv span{text-align:right;word-break:break-all}.kv .lkon{color:#ffb74d}
+.perr{color:#ff6b6b;min-height:22px;margin:8px 0}
+input[data-kb="pass"]{-webkit-text-security:disc}
+#t2.fail{color:#ffd0d0}
 </style>
 </head>
 <body>
@@ -109,21 +142,20 @@ input.kbf{border-color:var(--blue)!important}
 <script>
 const KNOB='data:image/png;base64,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';
 const $=s=>document.querySelector(s),V=$('#view');
-let files=['Download','TWRP','Android','DCIM','magisk.zip','rom-signed.zip','gapps.zip'];
 const SCR={
 main:{g:['Install','Wipe','Backup','Restore','Mount','Settings','Advanced','Reboot']},
-install:{t:'Install',path:'/sdcard',sto:1,get rows(){return files.concat(custom).map(f=>[f,/zip$/i.test(f)?'confirm:install:'+f:'dir:'+f,/zip$/i.test(f)?'':'folder'])}},
+install:{t:'Install Zip',sub:'Select File from Internal Storage (96563 MB)',fn:()=>renderBrowser('zip')},
 backup:{t:'Backup',chk:['Boot','System','Data','Cache','EFS'],on:[0,1,2],sl:'Swipe to Backup',run:'backup'},
 mount:{t:'Mount',sto:1,chk:['System','Vendor','Data','Cache','USB Storage'],on:[2]},
 advanced:{t:'Advanced',rows:[['Device Info','go:info'],['Partition Details','go:parts'],['Copy Log to SD','run:log'],['File Manager','dir:/'],['Terminal Command','go:term'],['ADB Sideload','run:sideload'],['Fix Contexts','run:contexts']]},
 wipe:{t:'Wipe',rows:[['Advanced Wipe','go:awipe'],['Format Data','confirm:wipe:Format Data']],pre:'Factory reset wipes data, cache and Dalvik. Internal storage is not touched.',sl:'Swipe to Factory Reset',run:'wipe'},
 awipe:{t:'Advanced Wipe',chk:['Dalvik / ART Cache','System','Data','Cache','Internal Storage'],on:[0,3],sl:'Swipe to Wipe',run:'wipe'},
 restore:{t:'Restore',path:'/sdcard/TWRP/BACKUPS/0123456789',rows:[['2026-12-05--19-51-00','confirm:restore:2026-12-05--19-51-00','Boot System Data'],['2026-11-28--08-12-43','confirm:restore:2026-11-28--08-12-43','Boot System']]},
-settings:{t:'Settings',get rows(){return[['File Manager (add / delete)','go:files',''],['Theme color','cfg:theme',THEMES[cfg.theme][0]],['Brightness','cfg:dim',DIMS[cfg.dim]+'%']]},chk:['Zip signature verification','Use rm -rf instead of formatting','Skip digest check','Vibrate on touch','Verbose boot','Show CPU in status bar','Show battery in status bar','24-hour clock','Auto-lock after 5s idle'],on:[0,3],about:1},
-files:{t:'File Manager',fm:1},
+settings:{t:'Settings',get rows(){return[['File Manager (files, folders, passcodes)','go:files',''],['Theme color','cfg:theme',THEMES[cfg.theme][0]],['Brightness','cfg:dim',DIMS[cfg.dim]+'%']]},chk:['Zip signature verification','Use rm -rf instead of formatting','Skip digest check','Vibrate on touch','Verbose boot','Show CPU in status bar','Show battery in status bar','24-hour clock','Auto-lock after 5s idle'],on:[0,3],about:1},
+files:{t:'File Manager',sub:()=>bp,fn:()=>renderBrowser('fm')},
 reboot:{t:'Reboot',rows:[['System','confirm:reboot:System'],['Recovery','confirm:reboot:Recovery'],['Bootloader','confirm:reboot:Bootloader'],['Power Off','confirm:reboot:Power Off']]},
 term:{t:'Terminal',term:1},
-info:{t:'Device Info',get msg(){const b=(lv===null?80:Math.round(lv))+'%'+(chg?' (charging)':'');return 'Model: iPhone<br>Recovery: TWRP 1.1<br>Kernel: Linux 4.9.0-twrp aarch64<br>CPU: 6 cores @ 3.2GHz, '+Math.round(cpuV/65*18+33)+' \u00b0C<br>RAM: 6144MB (2210MB free)<br>Internal storage: 262144MB (61440MB free)<br>Battery: '+b+'<br>Uptime: '+Math.floor((Date.now()-T0)/1000)+'s<br>Encryption: none<br>Files in /sdcard: '+files.length}},
+info:{t:'Device Info',get msg(){const b=(lv===null?80:Math.round(lv))+'%'+(chg?' (charging)':'');return 'Model: iPhone<br>Recovery: TWRP 1.1<br>Kernel: Linux 4.9.0-twrp aarch64<br>CPU: 6 cores @ 3.2GHz, '+Math.round(cpuV/65*18+33)+' \u00b0C<br>RAM: 6144MB (2210MB free)<br>Internal storage: 262144MB (61440MB free)<br>Battery: '+b+'<br>Uptime: '+Math.floor((Date.now()-T0)/1000)+'s<br>Encryption: none<br>Items in /sdcard: '+ents(ROOT).length}},
 parts:{t:'Partition Details',sto:1,msg:'/system 4096MB ext4<br>/data 233472MB f2fs<br>/cache 512MB ext4<br>/boot 64MB emmc<br>/efs 16MB ext4<br>/sdcard (internal) 262144MB fuse'},
 lock:{t:'Keep System Read-only?',msg:'TWRP can leave your system partition unmodified so official updates keep working. TWRP will not offer to root your device.',sl:'Swipe to Allow Modifications',keep:1}
 };
@@ -131,29 +163,153 @@ const cfg={cpu:true,bat:true,h24:true,lock:true,vib:true,theme:0,dim:0};
 const THEMES=[['Blue','#0099cc','#007aa3','#0075a4'],['Green','#2fa55b','#23803f','#1c7a3a'],['Red','#d9453d','#b5322b','#a82d27'],['Orange','#e8890c','#c06f06','#a85f05'],['Purple','#8e5bd0','#6f43ad','#5f3a95']],DIMS=[100,75,50,25];
 function applyCfg(){const t=THEMES[cfg.theme]||THEMES[0],r=document.documentElement.style;r.setProperty('--blue',t[1]);r.setProperty('--blue2',t[2]);r.setProperty('--sbc',t[3]);const d=document.getElementById('dim');if(d)d.style.opacity=1-DIMS[cfg.dim||0]/100}
 const LOGH=[];function addLog(m){const d=new Date();LOGH.push('I:'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+m)}
-let cur='lock',st=[],ctx='',custom=[],unl=false,RUN=0,verbose=true;
-try{const d=JSON.parse(localStorage.getItem('vsak')||'{}');custom=d.custom||[];unl=!!d.unl;verbose=d.vb!==false;if(d.files)files=d.files;Object.assign(cfg,d.cfg||{})}catch(e){}
-function sv(){try{localStorage.setItem('vsak',JSON.stringify({custom,unl,vb:verbose,files,cfg}))}catch(e){}}
+let cur='lock',st=[],ctx='',custom=[],unl=false,RUN=0,verbose=true,fsx={add:{},del:{},lock:{}};
+try{const d=JSON.parse(localStorage.getItem('vsak')||'{}');custom=d.custom||[];unl=!!d.unl;verbose=d.vb!==false;if(d.fsx)fsx=Object.assign({add:{},del:{},lock:{}},d.fsx);Object.assign(cfg,d.cfg||{})}catch(e){}
+function sv(){try{localStorage.setItem('vsak',JSON.stringify({custom,unl,vb:verbose,fsx,cfg}))}catch(e){}}
 function about(){const a=document.createElement('div');a.className='about';a.innerHTML='Made by <b>Vsak Tech</b>';return a}
 function slider(txt,fn){const s=document.createElement('div');s.className='sl';const l=document.createElement('span');l.textContent=txt;s.appendChild(l);const k=document.createElement('div');k.className='kn';k.innerHTML='<svg viewBox="0 0 62 28"><path d="M0 0l17 14L0 28zM21 0l17 14L21 28zM42 0l17 14L42 28z"/></svg>';s.appendChild(k);let x0=null,max=0;
 k.onpointerdown=e=>{x0=e.clientX;max=s.clientWidth-4-k.clientWidth;k.style.transition='none';k.setPointerCapture(e.pointerId)};
 k.onpointermove=e=>{if(x0===null)return;const v=Math.max(0,Math.min(max,e.clientX-x0));k.style.left=v+'px';l.style.opacity=1-v/max*1.3};
 k.onpointerup=()=>{if(x0===null)return;x0=null;if(parseFloat(k.style.left||0)>max*.85)fn();else{k.style.transition='left .2s';k.style.left='0px';l.style.opacity=1}};return s}
 function btn(txt,fn,extra){const b=document.createElement('button');b.className='b';b.innerHTML=txt+(extra?'<small>'+extra+'</small>':'');b.onclick=fn;return b}
-function fman(){const w=document.createElement('div');w.className='ed rows';V.appendChild(w);
-function r(){hideKb();w.innerHTML='<div class="hd">Add file or folder</div><input id="cn" placeholder="Name" readonly inputmode="none" data-kb="name" autocomplete="off"><select id="ct"><option>Folder</option><option>.zip</option></select>';
-w.appendChild(btn('Add',()=>{let v=$('#cn').value.trim().replace(/[\/:<>&"']/g,'');if(!v)return;if($('#ct').value==='.zip'){if(!/\.zip$/i.test(v))v+='.zip'}else v=v.replace(/\.zip$/i,'');if(files.includes(v))return;files.push(v);sv();r()}));
-w.insertAdjacentHTML('beforeend','<div class="hd">Files in /sdcard (tap to delete)</div>');
-if(!files.length)w.insertAdjacentHTML('beforeend','<p class="p">No files.</p>');
-files.forEach((f,i)=>w.appendChild(btn(f,()=>{files.splice(i,1);sv();r()},'delete')));
-w.appendChild(btn('Reset to defaults',()=>{files=['Download','TWRP','Android','DCIM','magisk.zip','rom-signed.zip','gapps.zip'];sv();r()}))}
-r()}
+// ===== fake /sdcard, file browser, zip queue, flash logs and passcode locks =====
+const FSB={
+'/sdcard':['.transforms/','Android/','DCIM/','Download/','Fox/','Movies/','Music/','Pictures/','Read/','SwiftBackup/','TWRP/','DolbyModuleUninstaller.zip','rn10p_black.zip','magisk.zip','rom-signed.zip','gapps.zip','boot_logo.zip','kernel-v4.9.zip','recovery.img','boot.img','notes.txt'],
+'/sdcard/.transforms':['synthetic/'],
+'/sdcard/.transforms/synthetic':['transformed/'],
+'/sdcard/Android':['data/','media/','obb/'],
+'/sdcard/Android/data':['com.android.chrome/','com.spotify.music/','com.whatsapp/'],
+'/sdcard/Android/media':['com.whatsapp/'],
+'/sdcard/DCIM':['Camera/','Screenshots/','.thumbnails/'],
+'/sdcard/DCIM/Camera':['IMG_20261120_181203.jpg','IMG_20261121_093355.jpg','VID_20261122_201145.mp4','IMG_20261124_142310.jpg','PXL_20261201_074412.jpg'],
+'/sdcard/DCIM/Screenshots':['Screenshot_20261203-221400.png','Screenshot_20261205-101230.png'],
+'/sdcard/Download':['LineageOS-20.0-20261201-signed.zip','OpenGApps-arm64-13.0-pico.zip','Magisk-v26.4.zip','Magisk-uninstaller.zip','NikGapps-core-arm64-13.zip','vbmeta-disabler.zip','ForceEncrypt-disabler.zip','Viper4Android-FX.zip','corrupt_mod.zip','vbmeta.img','banner.png','notes.txt','payload.bin'],
+'/sdcard/Fox':['OrangeFox-R11.1-stable.zip','Fox_Backups/','FoxFiles/'],
+'/sdcard/Movies':['holiday_2026.mp4','trailer.mkv','clip_01.mp4'],
+'/sdcard/Music':['Albums/','playlist.m3u','track_01.mp3','track_02.mp3','track_03.flac'],
+'/sdcard/Pictures':['Screenshots/','Wallpapers/','IMG_0421.jpg','IMG_0422.jpg','profile.png'],
+'/sdcard/Read':['manual.pdf','todo.txt'],
+'/sdcard/SwiftBackup':['apps/','backup_2026-11-30.zip','backup_2026-12-04.zip'],
+'/sdcard/TWRP':['BACKUPS/','theme/','.twrps'],
+'/sdcard/TWRP/BACKUPS':['0123456789/'],
+'/sdcard/TWRP/BACKUPS/0123456789':['2026-12-05--19-51-00/','2026-11-28--08-12-43/']
+};
+const ROOT='/sdcard';
+let bp=ROOT,srt='name',asc=true,q=[],qNew=false,imgSel=null,cio=null,fr=null,ins={sig:false,dig:true,reb:false},part='Boot',unlk=new Set(),addT='d';
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hs=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const hp=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return h.toString(36)};
+const kindOf=n=>n.endsWith('/')?'d':/\.zip$/i.test(n)?'z':/\.img$/i.test(n)?'i':'f';
+function metaOf(t,n,full){const h=hs(full);let b=0;if(t==='z')b=(3+h%900)*1048576;else if(t==='i')b=[32,64,96,16,8][h%5]*1048576;else if(t==='f'){if(/\.(mp4|mkv)$/i.test(n))b=(20+h%600)*1048576;else if(/\.(jpg|png)$/i.test(n))b=(300+h%5000)*1024;else if(/\.(mp3|flac)$/i.test(n))b=(2+h%30)*1048576;else b=(1+h%900)*1024}
+ return{s:b,d:new Date(2026,11,5-h%340).getTime()}}
+function ents(p){const del=fsx.del[p]||[];
+ const base=(FSB[p]||[]).map(n=>({n:n.replace(/\/$/,''),t:kindOf(n)})).filter(e=>!del.includes(e.n));
+ const add=(fsx.add[p]||[]).map(([n,t,dd])=>({n,t,u:1,dd}));
+ return base.concat(add).map(e=>{e.full=p+'/'+e.n;const m=metaOf(e.t,e.n,e.full);e.s=m.s;e.d=e.u?e.dd:m.d;return e})}
+const fmtS=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const fmtD=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const IC={d:'<svg viewBox="0 0 24 24"><path d="M2 5h7l2 2h11v12H2z" fill="#8a8a8a"/></svg>',z:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#1b9dd9"/></svg>',i:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#6c8cff"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#9a9a9a"/></svg>',lk:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#bdbdbd"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#bdbdbd" stroke-width="2"/></svg>'};
+function brUp(){if(['install','imgsel','files'].includes(cur)&&bp!==ROOT){bp=bp.replace(/\/[^\/]+$/,'')||ROOT;draw();return true}return false}
+const needPass=e=>fsx.lock[e.full]&&!unlk.has(e.full);
+function unlockThen(e,fn){if(needPass(e))passPrompt('Enter Passcode','"'+e.n+'" is locked. Enter its passcode to continue.',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',()=>{unlk.add(e.full);fn()});else fn()}
+function cmp(a,b){if((a.t==='d')!==(b.t==='d'))return a.t==='d'?-1:1;let r=srt==='name'?a.n.localeCompare(b.n,undefined,{sensitivity:'base'}):srt==='date'?a.d-b.d:a.s-b.s;if(!r)r=a.n.localeCompare(b.n);return asc?r:-r}
+function renderBrowser(mode){V.classList.add('bro');
+ const bar=el('div','brs');[['name','Name'],['date','Date'],['size','Size']].forEach(([k,l])=>bar.appendChild(btn((srt===k?'<i class="tri">'+(asc?'\u25B2':'\u25BC')+'</i>':'')+l,()=>{if(srt===k)asc=!asc;else{srt=k;asc=true}draw()})));
+ V.appendChild(bar);V.insertAdjacentHTML('beforeend','<div class="brp">'+esc(bp)+'</div>');
+ const list=el('div','brl');
+ if(bp!==ROOT){const u=el('div','bri');u.innerHTML='<span class="ic">'+IC.d+'</span><span class="nm">..</span>';u.onclick=()=>{bp=bp.replace(/\/[^\/]+$/,'')||ROOT;draw()};list.appendChild(u)}
+ const all=ents(bp).filter(e=>mode==='fm'||e.t==='d'||(mode==='zip'&&e.t==='z')||(mode==='img'&&e.t==='i')).sort(cmp);
+ if(!all.length)list.insertAdjacentHTML('beforeend','<div class="emp">'+(mode==='fm'?'Empty folder':'Nothing to select here')+'</div>');
+ all.forEach(e=>{const r=el('div','bri'),lk=fsx.lock[e.full],mt=srt==='date'?fmtD(e.d):(srt==='size'&&e.t!=='d'?fmtS(e.s):'');
+  r.innerHTML='<span class="ic">'+IC[e.t]+'</span><span class="nm">'+esc(e.n)+'</span><span class="mt">'+mt+'</span>'+(lk?'<span class="lki">'+IC.lk+'</span>':'');
+  r.onclick=()=>unlockThen(e,()=>{if(e.t==='d'){bp=e.full;draw()}else if(mode==='zip')qAdd(e);else if(mode==='img'){imgSel=e;go('imginfo')}else itemOpts(e)});
+  if(mode==='fm'){const o=el('button','opt');o.textContent='\u22EF';o.onclick=ev=>{ev.stopPropagation();unlockThen(e,()=>itemOpts(e))};r.appendChild(o)}
+  list.appendChild(r)});
+ V.appendChild(list);
+ const bt=el('div','btm2');
+ if(mode==='fm'){bt.appendChild(btn('Add File / Folder',()=>go('fmadd')));bt.appendChild(btn('Reset Files',()=>go('fmreset')))}
+ else if(mode==='zip'){bt.appendChild(btn('Select Storage',()=>go('storage')));bt.appendChild(btn('Install Image',()=>go('imgsel')))}
+ else{bt.appendChild(btn('Select Storage',()=>go('storage')));bt.appendChild(btn('Install Zip',()=>back()))}
+ V.appendChild(bt)}
+// ---- passcodes ----
+function passPrompt(title,msg,check,ok){SCR.pass={t:title,sub:()=>'',fn:()=>passView(msg,check,ok)};go('pass')}
+function passView(msg,check,ok){V.classList.add('bro');V.insertAdjacentHTML('beforeend','<p class="p" id="pm"></p><input id="pw" readonly inputmode="none" data-kb="pass" data-layer="1" autocomplete="off" placeholder="Passcode"><p class="perr" id="pe"></p>');$('#pm').textContent=msg;const i=$('#pw');openKb(i);
+ i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value,r=check(v);if(r){$('#pe').textContent=r;i.value='';return}back();ok(v)}}
+function setPass(e,after){passPrompt('Set Passcode','Choose a passcode for "'+e.n+'" (at least 4 characters).',v=>v.length<4?'Use at least 4 characters':'',p1=>passPrompt('Confirm Passcode','Enter the same passcode again.',v=>v===p1?'':'Passcodes do not match',()=>{fsx.lock[e.full]=hp(p1);unlk.add(e.full);sv();addLog('Passcode set on '+e.full);after()}))}
+const askCur=(e,fn)=>passPrompt('Current Passcode','Enter the current passcode for "'+e.n+'".',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',fn);
+function itemOpts(e){cio=e;SCR.iopts={t:'File Options',sub:()=>cio.n,fn:optsView};go('iopts')}
+function optsView(){const e=cio,lk=!!fsx.lock[e.full];
+ V.insertAdjacentHTML('beforeend','<div class="kv"><b>Name</b><span>'+esc(e.n)+'</span></div><div class="kv"><b>Location</b><span>'+esc(e.full.replace(/\/[^\/]+$/,''))+'</span></div><div class="kv"><b>Type</b><span>'+({d:'Folder',z:'Flashable zip',i:'Partition image',f:'File'}[e.t])+'</span></div>'+(e.t==='d'?'':'<div class="kv"><b>Size</b><span>'+fmtS(e.s)+'</span></div>')+'<div class="kv"><b>Modified</b><span>'+fmtD(e.d)+'</span></div><div class="kv"><b>Passcode</b><span class="'+(lk?'lkon':'')+'">'+(lk?'Locked':'Not set')+'</span></div>');
+ const r=el('div','rows');
+ if(lk){r.appendChild(btn('Change passcode',()=>askCur(e,()=>setPass(e,draw))));r.appendChild(btn('Remove passcode',()=>askCur(e,()=>{delete fsx.lock[e.full];unlk.delete(e.full);sv();addLog('Passcode removed from '+e.full);draw()})))}
+ else r.appendChild(btn('Set passcode',()=>setPass(e,draw)));
+ r.appendChild(btn('Delete',()=>{delItem(e);back()}));V.appendChild(r)}
+function delItem(e){const p=e.full.replace(/\/[^\/]+$/,'')||ROOT,a=fsx.add[p]||[],i=a.findIndex(x=>x[0]===e.n);
+ if(i>=0)a.splice(i,1);else(fsx.del[p]=fsx.del[p]||[]).push(e.n);
+ [fsx.add,fsx.lock,fsx.del].forEach(o=>Object.keys(o).forEach(k=>{if(k===e.full||k.startsWith(e.full+'/'))delete o[k]}));sv();addLog('Deleted '+e.full)}
+function addView(){V.insertAdjacentHTML('beforeend','<div class="hd">New item in '+esc(bp)+'</div><input id="cn" placeholder="Name" readonly inputmode="none" data-kb="name" autocomplete="off">');
+ const r=el('div','rows');[['d','Folder'],['z','Zip (.zip)'],['i','Image (.img)'],['f','File']].forEach(([t,l])=>{const b=btn('<span class="ck"></span>'+l,()=>{addT=t;[...r.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')});if(addT===t)b.classList.add('on');r.appendChild(b)});V.appendChild(r);
+ V.appendChild(btn('Create',()=>{let v=($('#cn').value||'').trim().replace(/[\/:<>&"'\\]/g,'');if(!v)return;if(addT==='z'&&!/\.zip$/i.test(v))v+='.zip';if(addT==='i'&&!/\.img$/i.test(v))v+='.img';if(ents(bp).some(x=>x.n===v))return;(fsx.add[bp]=fsx.add[bp]||[]).push([v,addT,Date.now()]);sv();back()}))}
+// ---- zip queue ----
+function qAdd(e){qNew=false;if(!q.some(x=>x.full===e.full)&&q.length<10){q.push(e);qNew=true}go('zipinfo')}
+function chkRow(k,l){const r=el('div','cb'+(ins[k]?' on':''));r.innerHTML='<span class="bx"></span><span>'+l+'</span>';r.onclick=()=>{ins[k]=!ins[k];r.classList.toggle('on')};V.appendChild(r)}
+function zipView(){V.classList.add('bro');const last=q[q.length-1];
+ V.insertAdjacentHTML('beforeend','<p class="wrn">This operation may install incompatible software and render your device unusable.</p><p class="pc">Press back to cancel adding this zip.</p><div class="kv2"><b>Folder:</b><span>'+esc(last?last.full.replace(/\/[^\/]+$/,''):ROOT)+'</span></div><div class="kv2"><b>File:</b><span>'+q.map(x=>esc(x.n)).join('<br>')+'</span></div>');
+ chkRow('sig','Zip signature verification');chkRow('dig','Skip Digest check before installing zip');chkRow('reb','Reboot after installation is complete');
+ const bt=el('div','btm');const row=el('div','btm2');row.appendChild(btn('Add more Zips',()=>back(true)));row.appendChild(btn('Clear Zip Queue',()=>{q=[];qNew=false;back(true)}));bt.appendChild(row);
+ bt.appendChild(slider('Swipe to confirm Flash',()=>startFlash('zip')));V.appendChild(bt)}
+function imgView(){V.classList.add('bro');const e=imgSel;
+ V.insertAdjacentHTML('beforeend','<p class="wrn">Flashing the wrong image can leave your device unusable.</p><div class="kv2"><b>Folder:</b><span>'+esc(e.full.replace(/\/[^\/]+$/,''))+'</span></div><div class="kv2"><b>File:</b><span>'+esc(e.n)+'</span></div><div class="kv2"><b>Flash image to:</b></div>');
+ const rr=el('div','rows');['Boot','Recovery','Vendor Boot','System Image'].forEach(p=>{const b=btn('<span class="ck"></span>'+p,()=>{part=p;[...rr.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')});if(part===p)b.classList.add('on');rr.appendChild(b)});V.appendChild(rr);
+ const bt=el('div','btm');bt.appendChild(slider('Swipe to confirm Flash',()=>startFlash('img')));V.appendChild(bt)}
+// ---- what the flash prints ----
+function zipLog(e,o){const n=e.n,P=e.full,L=['Installing zip file \''+P+'\''];
+ if(o.sig){L.push('Verifying zip signature...');if(/signed|lineage|official/i.test(n))L.push('g:Zip signature verified successfully');else return{ok:false,L:L.concat(['r:Zip signature verification failed!','r:Error installing zip file \''+P+'\'','Done processing script file'])}}
+ if(o.dig)L.push('Skipping Digest check');else L.push('Checking for Digest file...','Skipping Digest check: no Digest file found');
+ L.push('Full SELinux support is present.','MTP Enabled');
+ if(/corrupt|broken|bad_/i.test(n))return{ok:false,L:L.concat(['Unmounting System...','y:Verifying package...','Installing update...','r:assert failed: getprop("ro.product.device") == "iphone"','r:Updater process ended with ERROR: 7','r:Error installing zip file \''+P+'\'','Updating partition details...','g:...done'])};
+ let b;
+ if(/magisk.*uninstall|uninstall/i.test(n)&&/magisk/i.test(n))b=['Unmounting System...','- Magisk uninstaller','- Mounting system, vendor','- Removing Magisk modules','- Restoring stock boot image','g:- Done','script succeeded: result was [1]'];
+ else if(/magisk/i.test(n))b=['Unmounting System...','','Magisk v26.4 installer','- Mounting /system, /vendor, /product','- Device platform: arm64-v8a','- Constructing environment','- Patching boot image','- Installing Magisk','- Repacking boot image','g:- Magisk installed successfully','script succeeded: result was [1]'];
+ else if(/gapps/i.test(n))b=['Unmounting System...','Installing '+(/nik/i.test(n)?'NikGapps core':'GApps pico')+'...','- Mounting /system','- Extracting: Phonesky, GmsCore, GoogleServicesFramework','- Setting permissions','- Optimizing apps','g:Installation complete!','script succeeded: result was [1]'];
+ else if(/lineage|rom|aosp/i.test(n))b=['Unmounting System...','Verifying device...','Patching system image unconditionally...','Patching vendor image unconditionally...','Patching product image unconditionally...','y:Warning: dm-verity disabled','Flashing boot image...','g:script succeeded: result was [1]'];
+ else if(/kernel/i.test(n))b=['Unmounting System...','Unpacking boot.img...','Patching ramdisk...','Writing kernel 4.9.337-twrp...','Writing boot partition...','g:Kernel flashed successfully!'];
+ else if(/logo/i.test(n))b=['Unmounting System...','Flashing LOGO ...','package_extract_file took 0s.','g:Boot Logo has been flashed successfully!','By ** Vsak Tech **','script succeeded: result was [By ** Vsak Tech **]'];
+ else if(/dolby|module/i.test(n))b=['Unmounting System...','Removing Dolby module...','Restoring audio_effects.xml','g:Done.'];
+ else if(/vbmeta|encrypt/i.test(n))b=['Unmounting System...','Patching fstab...','Disabling forced encryption...','y:Warning: /data will not be encrypted','g:Done.','script succeeded: result was [1]'];
+ else if(/viper/i.test(n))b=['Unmounting System...','Installing ViPER4Android FX...','Registering audio effects...','g:Done!'];
+ else if(/fox|recovery/i.test(n))b=['Unmounting System...','Flashing recovery image...','Writing recovery partition...','g:Recovery flashed successfully!'];
+ else if(/backup/i.test(n))b=['Unmounting System...','Restoring backup archive...','Extracting 142 apps...','g:Backup restored.'];
+ else b=['Unmounting System...','Installing update...','g:script succeeded: result was [1]'];
+ return{ok:true,L:L.concat(b,['Updating partition details...','g:...done'])}}
+function imgLog(e,pt){return{ok:true,L:['Installing image \''+e.full+'\'','Verifying image header...','Writing '+pt.toLowerCase()+' partition...','g:Image flash complete','Updating partition details...','g:...done']}}
+function startFlash(kind){fr={kind,list:kind==='img'?[imgSel]:q.slice(),part,o:Object.assign({},ins),ok:true,busy:true,state:'Installing'};q=[];qNew=false;st=['main'];cur='ziprun';draw()}
+function runView(){V.classList.add('bro');V.innerHTML='<div class="pbar"><i></i></div><div class="con run"></div>';
+ const con=V.querySelector('.con'),bar=V.querySelector('i');let L=[];
+ fr.ok=true;fr.list.forEach(e=>{if(!fr.ok)return;const r=fr.kind==='img'?imgLog(e,fr.part):zipLog(e,fr.o);if(L.length)L.push('');L=L.concat(r.L);if(!r.ok)fr.ok=false;addLog((fr.kind==='img'?'Flashed ':'Installed ')+e.full+(r.ok?'':' (failed)'))});
+ let i=0;const put=t=>{const m=t.match(/^([gyr]):(.*)/);con.insertAdjacentHTML('beforeend','<span class="'+(m?m[1]:'')+'">'+esc(m?m[2]:t)+'</span>\n');con.scrollTop=1e5};
+ RUN=setInterval(()=>{if(i>=L.length){clearInterval(RUN);bar.style.width='100%';fr.busy=false;fr.state=fr.ok?'Successful':'Failed';const t2=$('#t2');t2.textContent=fr.state;t2.classList.toggle('fail',!fr.ok);
+  const bt=el('div','btm2');let w=null;w=btn('Wipe Cache/Dalvik',()=>{w.disabled=true;w.style.opacity='.5';['','Wiping Dalvik Cache Directories...','g:-- Dalvik Cache Directories Wipe Complete!','Formatting Cache using make_ext4fs...','g:Done.','Updating partition details...','g:...done'].forEach((t,k)=>setTimeout(()=>put(t),k*220));addLog('Wiped cache and Dalvik')});
+  bt.appendChild(w);bt.appendChild(btn('Reboot System',()=>reboot('System')));V.appendChild(bt);
+  if(fr.o.reb&&fr.ok)setTimeout(()=>{if(cur==='ziprun')reboot('System')},1800);return}
+  put(L[i]);i++;bar.style.width=(i/L.length*100)+'%'},230)}
+Object.assign(SCR,{
+ imgsel:{t:'Install Image',sub:'Select Image from Internal Storage (96563 MB)',fn:()=>renderBrowser('img')},
+ zipinfo:{t:'Install Zip',sub:()=>q.length+' of max of 10 Files queued',fn:zipView},
+ imginfo:{t:'Install Image',sub:'Select partition to flash image',fn:imgView},
+ ziprun:{get t(){return fr&&fr.kind==='img'?'Install Image':'Install Zip'},sub:()=>fr?fr.state:'',fn:runView},
+ fmadd:{t:'Add File',sub:()=>bp,fn:addView},
+ fmreset:{t:'Reset Files',sub:'',fn:()=>{V.insertAdjacentHTML('beforeend','<p class="p">This removes every file and folder you added, brings back the ones you deleted and clears all passcodes.</p>');V.appendChild(slider('Swipe to Reset',()=>{fsx={add:{},del:{},lock:{}};unlk.clear();bp=ROOT;sv();addLog('File manager reset');st=['main'];cur='files';draw()}))}},
+ storage:{t:'Select Storage',sub:'',fn:()=>{const r=el('div','rows');[['Internal Storage (96563 MB)',1,''],['Micro SDcard (0 MB)',0,'not present'],['USB OTG (0 MB)',0,'not present']].forEach(([n,on,sm])=>{const b=btn('<span class="ck"></span>'+n,()=>{},sm);if(on)b.classList.add('on');r.appendChild(b)});V.appendChild(r)}}
+});
 function go(id,push=true){if(push&&id!==cur)st.push(cur);cur=id;draw()}
-function back(){if(st.length){cur=st.pop();draw()}}
+function back(nc){if(brUp())return;if(st.length){if(cur==='zipinfo'&&!nc&&qNew){q.pop();qNew=false}cur=st.pop();draw()}}
 const T0=Date.now();
 function menu(){SCR.log={t:'Log',msg:'I:Recovery version 1.1<br>I:Device not encrypted<br>I:Mounting /cache, /data, /system<br>I:Update partition details done'+(LOGH.length?'<br>'+LOGH.map(x=>x.replace(/</g,'&lt;')).join('<br>'):'')};go('log')}
-function draw(){hideKb();clearInterval(RUN);const s=SCR[cur];V.innerHTML='';V.classList.remove('fade');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;$('#t2').textContent='1.1';
+function draw(){hideKb();clearInterval(RUN);if(cur==='main'){bp=ROOT;q=[];qNew=false}const s=SCR[cur];V.innerHTML='';V.classList.remove('fade','bro');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;const sb=typeof s.sub==='function'?s.sub():s.sub;$('#t2').textContent=sb||'1.1';$('#t2').classList.remove('fail');
 if(s.g){const g=document.createElement('div');g.className='grid';s.g.forEach(n=>g.appendChild(btn(n,()=>go(n.toLowerCase()))));V.appendChild(g);return}
+if(s.fn){s.fn(s);return}
 if(s.sto)V.insertAdjacentHTML('beforeend','<div class="sto">Internal Storage: 61440MB free of 262144MB<div class="pb"><i style="width:77%"></i></div></div>');
 if(s.path)V.insertAdjacentHTML('beforeend','<div class="hd">'+s.path+'</div>');
 if(s.pre)V.insertAdjacentHTML('beforeend','<p class="p">'+s.pre+'</p>');
@@ -230,10 +386,10 @@ let LK=null,IT=0;
 function idle(){clearTimeout(IT);IT=setTimeout(lock,5000)}
 function lock(){if(!cfg.lock)return idle();if(LK||BS||document.querySelector('.boot'))return idle();const o=LK=document.createElement('div');o.className='lk';o.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10.5" rx="2.2" fill="#fff" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke-width="2.2"/></svg>';o.appendChild(slider('Swipe to Unlock',()=>{o.remove();LK=null;idle()}));document.body.appendChild(o)}
 ['pointerdown','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,()=>{if(!LK)idle()},{passive:true,capture:true}));
-const cpu=$('#cpu'),bp=$('#bp'),clk=$('#clk');let cpuV=30,lv=null,chg=false;
+const cpu=$('#cpu'),bpe=$('#bp'),clk=$('#clk');let cpuV=30,lv=null,chg=false;
 function tick(){const d=new Date();let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');let x='';if(!cfg.h24){x=h>=12?' PM':' AM';h=h%12||12}clk.textContent=(cfg.h24?String(h).padStart(2,'0'):h)+':'+m+x}
 function cp(){cpuV=Math.max(4,Math.min(65,cpuV+(Math.random()*16-8)));cpu.textContent=cfg.cpu?'CPU: '+Math.round(cpuV/65*18+33)+' \u00b0C':''}
-function sbat(){const v=lv===null?80:lv;bp.textContent=cfg.bat?'Battery: '+Math.round(v)+'%'+(chg?'+':''):''}
+function sbat(){const v=lv===null?80:lv;bpe.textContent=cfg.bat?'Battery: '+Math.round(v)+'%'+(chg?'+':''):''}
 window.setBat=(l,c)=>{lv=l;chg=!!c;sbat()};
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{if(window.__native)return;setBat(b.level*100,b.charging)};b.onlevelchange=b.onchargingchange=u;u()}).catch(()=>{});
 
@@ -257,7 +413,7 @@ function kbDraw(){const L=KL[kbL];let h='';
 function kbType(ch){if(!kbEl)return;kbEl.value+=ch;kbEl.dispatchEvent(new Event('input',{bubbles:true}));if(kbShift){kbShift=false;kbDraw()}}
 function kbBack(){if(!kbEl)return;kbEl.value=kbEl.value.slice(0,-1);kbEl.dispatchEvent(new Event('input',{bubbles:true}))}
 function kbAct(a){if(a==='shift'&&kbL===0){kbShift=!kbShift;kbDraw()}else if(a==='shift'){kbType('\\')}else if(a==='back')kbBack();else if(a==='layer'){kbL^=1;kbShift=false;kbDraw()}
- else if(a==='ok'){if(kbEl&&kbEl.dataset.kb==='term')kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
+ else if(a==='ok'){if(kbEl&&(kbEl.dataset.kb==='term'||kbEl.dataset.kb==='pass'))kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
 let kbT=0,kbR=0,kbLong=false;
 KB.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)return;e.preventDefault();k.classList.add('d');kbLong=false;clearTimeout(kbT);clearInterval(kbR);
  if(k.dataset.a==='back'){kbBack();kbT=setTimeout(()=>{kbR=setInterval(kbBack,70)},420)}
@@ -265,7 +421,7 @@ KB.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)retur
 function kbUp(e){clearTimeout(kbT);clearInterval(kbR);const k=e.target.closest&&e.target.closest('.k');KB.querySelectorAll('.d').forEach(x=>x.classList.remove('d'));if(!k||e.type==='pointercancel')return;
  if(k.dataset.a&&k.dataset.a!=='back')kbAct(k.dataset.a);else if(k.dataset.c!==undefined&&!kbLong)kbType(k.dataset.c)}
 KB.addEventListener('pointerup',kbUp);KB.addEventListener('pointercancel',kbUp);
-function openKb(el){kbEl=el;kbL=0;kbShift=false;kbDraw();KB.hidden=false;$('#app').classList.add('kbopen');document.querySelectorAll('input.kbf').forEach(x=>x.classList.remove('kbf'));el.classList.add('kbf');setTimeout(()=>el.scrollIntoView({block:'nearest'}),30)}
+function openKb(el){kbEl=el;kbL=el.dataset.layer==='1'?1:0;kbShift=false;kbDraw();KB.hidden=false;$('#app').classList.add('kbopen');document.querySelectorAll('input.kbf').forEach(x=>x.classList.remove('kbf'));el.classList.add('kbf');setTimeout(()=>el.scrollIntoView({block:'nearest'}),30)}
 function hideKb(){if(KB.hidden&&!kbEl)return;KB.hidden=true;$('#app').classList.remove('kbopen');if(kbEl)kbEl.classList.remove('kbf');kbEl=null}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('input[data-kb]');if(t)openKb(t)});
 document.addEventListener('pointerdown',e=>{if(!KB.hidden&&!KB.contains(e.target)&&!(e.target.closest&&e.target.closest('input[data-kb]')))hideKb()},true);
@@ -273,7 +429,6 @@ document.addEventListener('pointerdown',e=>{if(!KB.hidden&&!KB.contains(e.target
 applyCfg();tick();cp();sbat();setInterval(tick,1000);setInterval(cp,2000);
 draw();bootSeq();idle();
 </script>
-<!-- Website demo: same app as ../index.html, but it skips the boot after a moment, stays unlocked and opens on the main menu. -->
 <script>
 window.lock=function(){};clearTimeout(IT);
 setTimeout(function(){if(BS)BS.click();setTimeout(function(){try{st=[];go('main',false)}catch(e){}},600)},3600);
