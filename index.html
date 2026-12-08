@@ -125,6 +125,17 @@ input.kbf{border-color:var(--blue)!important}
 .perr{color:#ff6b6b;min-height:22px;margin:8px 0}
 input[data-kb="pass"]{-webkit-text-security:disc}
 #t2.fail{color:#ffd0d0}
+
+.two .rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px}
+.two .rows .b{height:64px;margin:0;justify-content:center;text-align:center;padding:0 8px}
+.two .rows .b .ck{margin-right:10px}
+.two .rows .b.on{outline:0}
+.rows.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px}.rows.g2 .b{height:56px;margin:0;justify-content:center;text-align:center;padding:0 6px;font-size:15px}
+.sp{display:flex;flex-direction:column;align-items:center}.sp img{width:112px;height:112px;animation:pl 1.4s infinite alternate}
+.sp b{margin-top:18px;font:800 26px/1 "Roboto","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;color:#fff}.sp b em{font-style:normal;color:var(--blue)}
+.sp span{margin-top:7px;font-size:11px;letter-spacing:.34em;color:#9aa;text-transform:uppercase}
+.sp .bar{width:170px;height:3px;background:#2a2a2a;margin-top:34px;border-radius:2px;overflow:hidden}.sp .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width 2.2s linear}
+.sp .sl2{margin-top:18px;font:10px/1.5 ui-monospace,Menlo,monospace;color:#8a8a8a;text-align:center;min-height:48px}
 </style>
 </head>
 <body>
@@ -145,15 +156,15 @@ const $=s=>document.querySelector(s),V=$('#view');
 const SCR={
 main:{g:['Install','Wipe','Backup','Restore','Mount','Settings','Advanced','Reboot']},
 install:{t:'Install Zip',sub:'Select File from Internal Storage (96563 MB)',fn:()=>renderBrowser('zip')},
-backup:{t:'Backup',chk:['Boot','System','Data','Cache','EFS'],on:[0,1,2],sl:'Swipe to Backup',run:'backup'},
-mount:{t:'Mount',sto:1,chk:['System','Vendor','Data','Cache','USB Storage'],on:[2]},
+backup:{t:'Backup',cls:'two',top:[['Select Storage','go:storage'],['Name','go:bname']],chk:['Boot','System','Data','Cache','EFS'],on:[0,1,2],sl:'Swipe to Backup',run:'backup'},
+mount:{t:'Mount',cls:'two',sto:1,top:[['Mount USB Storage','noop'],['Disable MTP','noop']],chk:['System','Vendor','Data','Cache','USB Storage'],on:[2]},
 advanced:{t:'Advanced',rows:[['Device Info','go:info'],['Partition Details','go:parts'],['Copy Log to SD','run:log'],['File Manager','dir:/'],['Terminal Command','go:term'],['ADB Sideload','run:sideload'],['Fix Contexts','run:contexts']]},
-wipe:{t:'Wipe',rows:[['Advanced Wipe','go:awipe'],['Format Data','confirm:wipe:Format Data']],pre:'Factory reset wipes data, cache and Dalvik. Internal storage is not touched.',sl:'Swipe to Factory Reset',run:'wipe'},
+wipe:{t:'Wipe',cls:'two',rows:[['Advanced Wipe','go:awipe'],['Format Data','confirm:wipe:Format Data']],pre:'Factory reset wipes data, cache and Dalvik. Internal storage is not touched.',sl:'Swipe to Factory Reset',run:'wipe'},
 awipe:{t:'Advanced Wipe',chk:['Dalvik / ART Cache','System','Data','Cache','Internal Storage'],on:[0,3],sl:'Swipe to Wipe',run:'wipe'},
 restore:{t:'Restore',path:'/sdcard/TWRP/BACKUPS/0123456789',rows:[['2026-12-05--19-51-00','confirm:restore:2026-12-05--19-51-00','Boot System Data'],['2026-11-28--08-12-43','confirm:restore:2026-11-28--08-12-43','Boot System']]},
 settings:{t:'Settings',get rows(){return[['File Manager (files, folders, passcodes)','go:files',''],['Theme color','cfg:theme',THEMES[cfg.theme][0]],['Brightness','cfg:dim',DIMS[cfg.dim]+'%']]},chk:['Zip signature verification','Use rm -rf instead of formatting','Skip digest check','Vibrate on touch','Verbose boot','Show CPU in status bar','Show battery in status bar','24-hour clock','Auto-lock after 5s idle'],on:[0,3],about:1},
 files:{t:'File Manager',sub:()=>bp,fn:()=>renderBrowser('fm')},
-reboot:{t:'Reboot',rows:[['System','confirm:reboot:System'],['Recovery','confirm:reboot:Recovery'],['Bootloader','confirm:reboot:Bootloader'],['Power Off','confirm:reboot:Power Off']]},
+reboot:{t:'Reboot',cls:'two',rows:[['System','confirm:reboot:System'],['Power Off','confirm:reboot:Power Off'],['Recovery','confirm:reboot:Recovery'],['Bootloader','confirm:reboot:Bootloader']]},
 term:{t:'Terminal',term:1},
 info:{t:'Device Info',get msg(){const b=(lv===null?80:Math.round(lv))+'%'+(chg?' (charging)':'');return 'Model: iPhone<br>Recovery: TWRP 1.1<br>Kernel: Linux 4.9.0-twrp aarch64<br>CPU: 6 cores @ 3.2GHz, '+Math.round(cpuV/65*18+33)+' \u00b0C<br>RAM: 6144MB (2210MB free)<br>Internal storage: 262144MB (61440MB free)<br>Battery: '+b+'<br>Uptime: '+Math.floor((Date.now()-T0)/1000)+'s<br>Encryption: none<br>Items in /sdcard: '+ents(ROOT).length}},
 parts:{t:'Partition Details',sto:1,msg:'/system 4096MB ext4<br>/data 233472MB f2fs<br>/cache 512MB ext4<br>/boot 64MB emmc<br>/efs 16MB ext4<br>/sdcard (internal) 262144MB fuse'},
@@ -282,8 +293,8 @@ function zipLog(e,o){const n=e.n,P=e.full,L=['Installing zip file \''+P+'\''];
  else if(/fox|recovery/i.test(n))b=['Unmounting System...','Flashing recovery image...','Writing recovery partition...','g:Recovery flashed successfully!'];
  else if(/backup/i.test(n))b=['Unmounting System...','Restoring backup archive...','Extracting 142 apps...','g:Backup restored.'];
  else b=['Unmounting System...','Installing update...','g:script succeeded: result was [1]'];
- return{ok:true,L:L.concat(b,['Updating partition details...','g:...done'])}}
-function imgLog(e,pt){return{ok:true,L:['Installing image \''+e.full+'\'','Verifying image header...','Writing '+pt.toLowerCase()+' partition...','g:Image flash complete','Updating partition details...','g:...done']}}
+ return{ok:true,L:jit(L.concat(b,['Updating partition details...','g:...done']))}}
+function imgLog(e,pt){return{ok:true,L:['Installing image \''+e.full+'\'','Verifying image header...','Image size: '+rnd(8,96)+'MB','Writing '+pt.toLowerCase()+' partition...','Verifying write: '+hexs(8),'g:Image flash complete','Updating partition details...','g:...done']}}
 function startFlash(kind){fr={kind,list:kind==='img'?[imgSel]:q.slice(),part,o:Object.assign({},ins),ok:true,busy:true,state:'Installing'};q=[];qNew=false;st=['main'];cur='ziprun';draw()}
 function runView(){V.classList.add('bro');V.innerHTML='<div class="pbar"><i></i></div><div class="con run"></div>';
  const con=V.querySelector('.con'),bar=V.querySelector('i');let L=[];
@@ -293,7 +304,8 @@ function runView(){V.classList.add('bro');V.innerHTML='<div class="pbar"><i></i>
   const bt=el('div','btm2');let w=null;w=btn('Wipe Cache/Dalvik',()=>{w.disabled=true;w.style.opacity='.5';['','Wiping Dalvik Cache Directories...','g:-- Dalvik Cache Directories Wipe Complete!','Formatting Cache using make_ext4fs...','g:Done.','Updating partition details...','g:...done'].forEach((t,k)=>setTimeout(()=>put(t),k*220));addLog('Wiped cache and Dalvik')});
   bt.appendChild(w);bt.appendChild(btn('Reboot System',()=>reboot('System')));V.appendChild(bt);
   if(fr.o.reb&&fr.ok)setTimeout(()=>{if(cur==='ziprun')reboot('System')},1800);return}
-  put(L[i]);i++;bar.style.width=(i/L.length*100)+'%'},230)}
+  put(L[i]);i++;bar.style.width=(i/L.length*100)+'%'},rnd(150,330))}
+SCR.bname={t:'Backup Name',sub:'Enter a name for this backup',fn:()=>{V.classList.add('bro');V.insertAdjacentHTML('beforeend','<p class="p">Name used for the backup folder in /sdcard/TWRP/BACKUPS/0123456789.</p><input id="bn" readonly inputmode="none" data-kb="name" autocomplete="off"><p class="perr" id="be"></p>');const i=$('#bn');i.value=bkName;openKb(i);i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();if(!v){$('#be').textContent='Name cannot be empty';return}bkName=v.replace(/[^\w.\- ]/g,'_');addLog('Backup name set to '+bkName);back()}}};
 Object.assign(SCR,{
  imgsel:{t:'Install Image',sub:'Select Image from Internal Storage (96563 MB)',fn:()=>renderBrowser('img')},
  zipinfo:{t:'Install Zip',sub:()=>q.length+' of max of 10 Files queued',fn:zipView},
@@ -307,7 +319,7 @@ function go(id,push=true){if(push&&id!==cur)st.push(cur);cur=id;draw()}
 function back(nc){if(brUp())return;if(st.length){if(cur==='zipinfo'&&!nc&&qNew){q.pop();qNew=false}cur=st.pop();draw()}}
 const T0=Date.now();
 function menu(){SCR.log={t:'Log',msg:'I:Recovery version 1.1<br>I:Device not encrypted<br>I:Mounting /cache, /data, /system<br>I:Update partition details done'+(LOGH.length?'<br>'+LOGH.map(x=>x.replace(/</g,'&lt;')).join('<br>'):'')};go('log')}
-function draw(){hideKb();clearInterval(RUN);if(cur==='main'){bp=ROOT;q=[];qNew=false;unlk.clear()}const s=SCR[cur];V.innerHTML='';V.classList.remove('fade','bro');void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;const sb=typeof s.sub==='function'?s.sub():s.sub;$('#t2').textContent=sb||'1.1';$('#t2').classList.remove('fail');
+function draw(){hideKb();clearInterval(RUN);if(cur==='main'){bp=ROOT;q=[];qNew=false;unlk.clear()}const s=SCR[cur];V.innerHTML='';V.classList.remove('fade','bro','two');if(s.cls)V.classList.add(s.cls);void V.offsetWidth;V.classList.add('fade');$('#t1').textContent=cur==='main'?'Team Win Recovery Project':s.t;const sb=typeof s.sub==='function'?s.sub():s.sub;$('#t2').textContent=sb||'1.1';$('#t2').classList.remove('fail');
 if(s.g){const g=document.createElement('div');g.className='grid';s.g.forEach(n=>g.appendChild(btn(n,()=>go(n.toLowerCase()))));V.appendChild(g);return}
 if(s.fn){s.fn(s);return}
 if(s.sto)V.insertAdjacentHTML('beforeend','<div class="sto">Internal Storage: 61440MB free of 262144MB<div class="pb"><i style="width:77%"></i></div></div>');
@@ -315,6 +327,7 @@ if(s.path)V.insertAdjacentHTML('beforeend','<div class="hd">'+s.path+'</div>');
 if(s.pre)V.insertAdjacentHTML('beforeend','<p class="p">'+s.pre+'</p>');
 if(s.msg)V.insertAdjacentHTML('beforeend','<p class="p">'+s.msg+'</p>');
 if(s.term)return term();
+if(s.top){const r=document.createElement('div');r.className='rows g2';s.top.forEach(([n,a])=>r.appendChild(btn(n,()=>act(a))));V.appendChild(r)}
 if(s.rows){const r=document.createElement('div');r.className='rows';s.rows.forEach(([n,a,sm])=>r.appendChild(btn(n,()=>act(a),sm)));V.appendChild(r)}
 if(s.chk){const CF={'Verbose boot':'vb','Show CPU in status bar':'cpu','Show battery in status bar':'bat','24-hour clock':'h24','Auto-lock after 5s idle':'lock'};const r=document.createElement('div');r.className='rows';s.chk.forEach((n,i)=>{const k=CF[n];const b=btn('<span class="ck"></span>'+n,()=>{b.classList.toggle('on');if(k==='vb')verbose=b.classList.contains('on');else if(k)cfg[k]=b.classList.contains('on');sv();tick();cp();sbat();idle()});if(k==='vb'?verbose:k?cfg[k]:(s.on||[]).includes(i))b.classList.add('on');r.appendChild(b)});V.appendChild(r)}
 if(s.fm)return fman();
@@ -328,18 +341,30 @@ else if(p==='go')go(x);
 else if(p==='run')run(x);
 else if(p==='cfg'){if(x==='theme')cfg.theme=(cfg.theme+1)%THEMES.length;else cfg.dim=((cfg.dim||0)+1)%DIMS.length;applyCfg();sv();draw()}
 else if(p==='confirm'){const lbl={install:'Swipe to Install',restore:'Swipe to Restore',wipe:'Swipe to Format',reboot:'Swipe to Reboot'}[x];ctx=y;V.innerHTML='<div class="hd">'+(x==='install'?'/sdcard/'+y:x==='restore'?'/sdcard/TWRP/BACKUPS/0123456789/'+y:y)+'</div><p class="p">'+(x==='install'?'Zip signature verification is enabled.':x==='restore'?'Partitions to restore: Boot, System, Data.':x==='wipe'?'This will erase all user data permanently.':'Reboot to '+y.toLowerCase()+'.')+'</p>';V.appendChild(slider(lbl,()=>x==='reboot'?reboot(y):run(x)))}}
+
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)],hexs=n=>Array.from({length:n},()=>rnd(0,15).toString(16)).join('');
+const NOISE=['I:Set page: \'main\'','Updating partition details...','...done','Full SELinux support is present.','MTP Enabled','I:Mounting /vendor ... ok','I:Found 3 partitions in fstab','I:decrypt: device not encrypted','I:TWFunc::Fixup_Time_On_Boot()','I:Backup of persist.img not needed','y:Unable to find partition for path \'/system_ext\'','y:E:Unable to mount \'/odm\'','I:ro.build.fingerprint read ok','I:Loaded theme \'portrait\'','I:Opened /dev/block/mmcblk0p'+rnd(1,40),'I:Using ext4 for /data','I:Fstab flags checked','y:Skipping /data/media/0/.transforms','I:update_verifier skipped','I:Checking battery: ok'];
+const noise=n=>Array.from({length:n},()=>pick(NOISE).replace(/^([A-Za-z]):/,(m,c)=>c==='I'?'':m));
+function jit(L){const o=L.slice();const k=rnd(2,4);for(let j=0;j<k;j++){const at=rnd(1,Math.max(1,o.length-1));o.splice(at,0,...noise(rnd(1,2)))}return o}
+const nowName=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'--'+z(d.getHours())+'-'+z(d.getMinutes())+'-'+z(d.getSeconds())};
+let bkName=nowName();
+const sph=m=>'<div class="sp"><img src="'+$('#lg').src+'" alt=""><b>TEAM<em>WIN</em></b><span>Recovery Project</span><div class="bar"><i></i></div><div class="sl2">'+(m||'')+'</div></div>';
+const SPL=['Unmounting /data ...','Unmounting /cache ...','Syncing filesystems ...','Closing MTP ...','Stopping adbd ...','Updating partition details ...','Setting boot flag ...','Writing misc ...','Dropping caches ...','Releasing wake locks ...'];
 const LOG={
 install:['Installing zip file \'/sdcard/__\'','Checking for Digest file...','Skipping Digest check: no Digest file found','Verifying zip signature...','g:Zip signature verified successfully','Installing update...','y:Patching system image unconditionally...','g:script succeeded: result was [1]','Updating partition details...','g:...done'],
-wipe:['Formatting Cache using make_ext4fs...','g:Done.','Wiping Dalvik Cache Directories...','g:-- Dalvik Cache Directories Wipe Complete!','Formatting Data using make_ext4fs...','g:Done.','Updating partition details...','g:...done'],
-backup:['Backup Folder: /sdcard/TWRP/BACKUPS/0123456789/2026-12-05--19-51-00','Backing up Boot...','Backing up System...','Backing up Data...','y:Skipping /data/media','g:[BACKUP COMPLETED IN 9 SECONDS]'],
-restore:['Restoring from /sdcard/TWRP/BACKUPS/0123456789','Verifying backup MD5...','g:MD5 matches','Restoring Boot...','Restoring System...','Restoring Data...','Updating partition details...','g:[RESTORE COMPLETED IN 11 SECONDS]'],
-log:['g:Copied recovery log to /sdcard/recovery.log.'],sideload:['Starting ADB sideload feature...','y:Waiting for host...'],contexts:['Fixing SELinux contexts...','g:Done.']};
+get wipe(){return['I:Wipe started','Formatting Cache using make_ext4fs...','y:Using f2fs for /data','Cache: '+rnd(80,500)+'MB wiped','Wiping Dalvik Cache Directories...','g:-- Dalvik Cache Directories Wipe Complete!','Formatting Data using make_ext4fs...','g:Done.','Updating partition details...','g:...done']},_w:['Formatting Cache using make_ext4fs...','g:Done.','Wiping Dalvik Cache Directories...','g:-- Dalvik Cache Directories Wipe Complete!','Formatting Data using make_ext4fs...','g:Done.','Updating partition details...','g:...done'],
+get backup(){const t=rnd(7,38),sz=()=>rnd(18,5400);return['Backup Folder: /sdcard/TWRP/BACKUPS/0123456789/'+bkName,'I:Calculating backup details...','Backup Size: '+rnd(5,22)+'GB, free: '+rnd(40,90)+'GB','[BACKUP STARTED]','Backing up Boot...','Archiving boot: '+sz()+'MB','Generating MD5 ... '+hexs(8),'Backing up System...','Archiving system: '+sz()+'MB','Backing up Data...','y:Skipping /data/media','Archiving data: '+sz()+'MB','Generating MD5 ... '+hexs(8),'Updating partition details...','g:[BACKUP COMPLETED IN '+t+' SECONDS]']},
+get restore(){return['Restoring from /sdcard/TWRP/BACKUPS/0123456789','[RESTORE STARTED]','Verifying backup MD5...','g:MD5 matches for boot.emmc.win','g:MD5 matches for system.ext4.win','Restoring Boot...','Restoring System...','Restoring Data...','y:Skipping /data/media','Updating partition details...','g:[RESTORE COMPLETED IN '+rnd(8,60)+' SECONDS]']},
+get log(){return['Copying recovery log...','I:'+rnd(120,980)+' lines, '+rnd(14,90)+'KB','g:Copied recovery log to /sdcard/recovery.log.']},get sideload(){return['Starting ADB sideload feature...','Listening on usb: '+hexs(8),'y:Waiting for host...']},get contexts(){return['Fixing SELinux contexts...','Fixing /data/media: '+rnd(300,9000)+' files','Restorecon /data/app','g:Done.']}};
 function run(k){clearInterval(RUN);addLog('Ran '+k+(ctx&&(k==='install'||k==='restore')?' '+ctx:''));const nm={restore:'Restore',install:'Install',wipe:'Wipe',backup:'Backup',log:'Copy Log',sideload:'ADB Sideload',contexts:'Fix Contexts'}[k]||k;$('#t1').textContent=nm;
 V.innerHTML='<div class="pb"><i></i></div><div class="con"></div>';const c=V.querySelector('.con'),bar=V.querySelector('i');
-const L=(LOG[k]||['Done.']).map(x=>x.replace('__',ctx||'update.zip'));let i=0;
+const L=jit(LOG[k]||['Done.']).map(x=>x.replace(/^I:/,'').replace('__',ctx||'update.zip'));let i=0;
 RUN=setInterval(()=>{if(i>=L.length){clearInterval(RUN);bar.style.width='100%';const r=document.createElement('div');r.className='rows';if(k==='install'||k==='wipe'||k==='restore')r.appendChild(btn('Reboot System',()=>reboot('System')));r.appendChild(btn('Back',()=>{st=[];go('main',false)}));V.appendChild(r);return}
-const m=L[i].match(/^([gyr]):(.*)/),cl=m?m[1]:'',tx=m?m[2]:L[i];c.innerHTML+='<span class="'+cl+'">'+tx.replace(/</g,'&lt;')+'</span>\n';c.scrollTop=1e5;i++;bar.style.width=(i/L.length*100)+'%'},420)}
-function reboot(n){addLog('Reboot to '+n);const d=document.createElement('div');d.className='boot';d.innerHTML='<img src="'+$('#lg').src+'" alt=""><div>'+(n==='Power Off'?'Powering off...':'Rebooting to '+n.toLowerCase()+'...')+'</div>';document.body.appendChild(d);if(n==='Power Off'){setTimeout(()=>{d.innerHTML='<div style="color:#555">Tap to power on</div>';d.onclick=()=>{d.remove();st=[];cur='lock';draw();bootSeq()}},1500);return}setTimeout(()=>{d.remove();st=[];cur='lock';draw();bootSeq()},1600)}
+const m=L[i].match(/^([gyr]):(.*)/),cl=m?m[1]:'',tx=m?m[2]:L[i];c.innerHTML+='<span class="'+cl+'">'+tx.replace(/</g,'&lt;')+'</span>\n';c.scrollTop=1e5;i++;bar.style.width=(i/L.length*100)+'%'},rnd(200,620))}
+function reboot(n){addLog('Reboot to '+n);const d=document.createElement('div');d.className='boot';const off=n==='Power Off';d.innerHTML=sph(off?'Powering off...':'Rebooting to '+n.toLowerCase()+'...');document.body.appendChild(d);
+const sl=d.querySelector('.sl2'),bar=d.querySelector('.bar i');setTimeout(()=>bar.style.width='100%',30);let k=0;const iv=setInterval(()=>{sl.innerHTML=sl.innerHTML.split('<br>').slice(-2).concat([pick(SPL)]).join('<br>')},420);
+const done=()=>{clearInterval(iv);d.remove();st=[];cur='lock';draw();bootSeq()};
+if(off){setTimeout(()=>{clearInterval(iv);d.innerHTML='<div style="color:#555">Tap to power on</div>';d.onclick=()=>{d.remove();st=[];cur='lock';draw();bootSeq()}},2400);return}setTimeout(done,2400)}
 function term(){V.insertAdjacentHTML('beforeend','<div class="con" style="height:48vh">~ # </div><div class="term"><input id="ti" readonly inputmode="none" data-kb="term" autocomplete="off" placeholder="type a command"></div>');const c=V.querySelector('.con'),i=$('#ti');
 const out={ls:'cache  data  system  sdcard  proc  sys  etc  twres',pwd:'/',whoami:'root',id:'uid=0(root) gid=0(root)',uname:'Linux localhost 4.9.0-twrp #1 SMP PREEMPT aarch64',date:new Date().toString(),'getprop ro.build.version.release':'11',uptime:'up '+Math.floor((Date.now()-T0)/60000)+' min, load average: 0.42, 0.37, 0.30',free:'              total        used        free\nMem:        6291456     4034560     2256896',df:'Filesystem      Size  Used Avail Use% Mounted on\n/dev/block/dm-0 256G  195G   60G  77% /sdcard\n/dev/block/sda1 4.0G  3.1G  900M  78% /system',mount:'/dev/block/dm-0 on /sdcard type f2fs (rw)\n/dev/block/sda1 on /system type ext4 (ro)',ps:'  PID TTY          TIME CMD\n    1 ?        00:00:01 init\n  212 ?        00:00:03 recovery\n  340 pts/0    00:00:00 sh','getprop ro.product.model':'iPhone','cat /proc/version':'Linux version 4.9.0-twrp (build@twrp) (gcc 4.9) #1 SMP PREEMPT',help:'ls pwd whoami id uname date getprop uptime free df mount ps reboot clear'};
 openKb(i);i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();i.value='';if(v==='clear'){c.textContent='~ # ';return}if(v==='reboot'){reboot('System');return}c.textContent+=v+'\n'+(out[v]??(v?'/sbin/sh: '+v+': not found':''))+'\n~ # ';c.scrollTop=1e5}}
@@ -380,7 +405,7 @@ twrp: launching UI
 let BS=null;
 function bootSeq(){if(BS)return;const o=BS=document.createElement('div');o.className='bs';document.body.appendChild(o);const T=[];let dead=0,iv=0;
 const end=()=>{if(dead)return;dead=1;clearInterval(iv);T.forEach(clearTimeout);o.classList.add('out');idle();setTimeout(()=>{o.remove();BS=null},450)};o.onclick=end;
-const ap=()=>{o.innerHTML='<svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';T.push(setTimeout(end,3000))};
+const ap=()=>{o.innerHTML=sph('Starting recovery ...');const bar=o.querySelector('.bar i'),sl=o.querySelector('.sl2');setTimeout(()=>bar.style.width='100%',30);iv=setInterval(()=>{sl.innerHTML=sl.innerHTML.split('<br>').slice(-2).concat([pick(['Mounting /cache ...','Loading theme ...','Reading fstab ...','Checking encryption ...','Starting MTP ...','Updating partition details ...','Launching UI ...'])]).join('<br>')},450);T.push(setTimeout(end,3000))};
 if(verbose){const p=document.createElement('pre');o.appendChild(p);let k=0;iv=setInterval(()=>{const n=1+(Math.random()*3|0);for(let j=0;j<n&&k<VB.length;j++)p.textContent+=VB[k++]+'\n';if(k>=VB.length){clearInterval(iv);T.push(setTimeout(()=>{if(!dead){p.remove();ap()}},400))}},70)}else ap()}
 let LK=null,IT=0;
 function idle(){clearTimeout(IT);IT=setTimeout(lock,5000)}
@@ -413,7 +438,7 @@ function kbDraw(){const L=KL[kbL];let h='';
 function kbType(ch){if(!kbEl)return;kbEl.value+=ch;kbEl.dispatchEvent(new Event('input',{bubbles:true}));if(kbShift){kbShift=false;kbDraw()}}
 function kbBack(){if(!kbEl)return;kbEl.value=kbEl.value.slice(0,-1);kbEl.dispatchEvent(new Event('input',{bubbles:true}))}
 function kbAct(a){if(a==='shift'&&kbL===0){kbShift=!kbShift;kbDraw()}else if(a==='shift'){kbType('\\')}else if(a==='back')kbBack();else if(a==='layer'){kbL^=1;kbShift=false;kbDraw()}
- else if(a==='ok'){if(kbEl&&(kbEl.dataset.kb==='term'||kbEl.dataset.kb==='pass'))kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
+ else if(a==='ok'){if(kbEl&&(kbEl.dataset.kb==='term'||kbEl.dataset.kb==='pass'||kbEl.id==='bn'))kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
 let kbT=0,kbR=0,kbLong=false;
 KB.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)return;e.preventDefault();k.classList.add('d');kbLong=false;clearTimeout(kbT);clearInterval(kbR);
  if(k.dataset.a==='back'){kbBack();kbT=setTimeout(()=>{kbR=setInterval(kbBack,70)},420)}
