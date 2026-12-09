@@ -6,6 +6,13 @@
   <key>CFBundleDisplayName</key><string>TWRP</string>
   <key>CFBundleIdentifier</key><string>com.vbtzxh.TWRP</string>
   <key>CFBundleExecutable</key><string>TWRP</string>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key><string>com.vbtzxh.TWRP</string>
+      <key>CFBundleURLSchemes</key><array><string>twrp</string></array>
+    </dict>
+  </array>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundleShortVersionString</key><string>1.1</string>
