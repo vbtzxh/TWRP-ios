@@ -18,6 +18,7 @@ A pixel-faithful **Team Win Recovery Project** look-alike that runs as a real iP
 - **Status bar** like the real recovery: blue bar with `CPU: n%` (random), the time, and `Battery: n%` (your **real iPhone battery**)
 - A **zip file browser** like the real one: a pretend /sdcard with lots of random files, Name/Date/Size sorting, a queue of up to 10 zips, and a different log for every zip (bad zips fail)
 - **Random logs** for every action and the newer **TeamWin splash** on boot and reboot; Reboot, Wipe, Backup and Mount use the two-column Android TWRP layout
+- **Pretend iOS filesystem**: switch Select Storage to `/` and add, rename, delete or lock things in `/var`, `/private`, `/System`, `/Applications` (all fake, your real files are never touched)
 - **Passcode locks** for zips and folders, set in Settings > File Manager; opening or installing a locked file asks for the code every time
 - Install, Backup, Restore and Wipe flows with the blue-arrow **swipe slider** and a live log
 - A **TWRP-style on-screen keyboard** (number hints above the keys, long-press for the hint, `?123` page) for the terminal and file manager

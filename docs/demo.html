@@ -203,9 +203,74 @@ const FSB={
 '/sdcard/SwiftBackup':['apps/','backup_2026-11-30.zip','backup_2026-12-04.zip'],
 '/sdcard/TWRP':['BACKUPS/','theme/','.twrps'],
 '/sdcard/TWRP/BACKUPS':['0123456789/'],
-'/sdcard/TWRP/BACKUPS/0123456789':['2026-12-05--19-51-00/','2026-11-28--08-12-43/']
+'/sdcard/TWRP/BACKUPS/0123456789':['2026-12-05--19-51-00/','2026-11-28--08-12-43/'],'/':['Applications/','Developer/','Library/','System/','bin/','cores/','dev/','etc/','mnt/','private/','sbin/','tmp/','usr/','var/','.file','.fseventsd/'],
+'/Applications':['Camera.app/','Mail.app/','MobileSafari.app/','MobileSMS.app/','Preferences.app/','Photos.app/','Maps.app/','Music.app/','TWRP.app/','Calculator.app/','Health.app/','Weather.app/','AppStore.app/','Podcasts.app/','Wallet.app/','FaceTime.app/','Files.app/','Compass.app/'],
+'/Applications/TWRP.app':['Info.plist','TWRP','index.html','AppIcon60x60@2x.png','AppIcon60x60@3x.png','_CodeSignature/','PkgInfo'],
+'/Applications/MobileSafari.app':['Info.plist','MobileSafari','Assets.car','en.lproj/','Base.lproj/','PkgInfo'],
+'/Developer':['Library/','usr/','Platforms/'],
+'/Library':['Application Support/','Caches/','Frameworks/','Keychains/','LaunchDaemons/','Logs/','Managed Preferences/','MobileDevice/','Preferences/','Ringtones/','Updates/','Wallpaper/'],
+'/Library/LaunchDaemons':['com.apple.mobile.softwareupdated.plist','com.apple.lockdownd.plist','com.apple.SpringBoard.plist','com.apple.backboardd.plist','com.apple.mDNSResponder.plist','com.apple.wifid.plist','com.apple.configd.plist'],
+'/Library/Preferences':['.GlobalPreferences.plist','SystemConfiguration/','com.apple.springboard.plist','com.apple.PowerManagement.plist','com.apple.security.plist'],
+'/Library/Logs':['CrashReporter/','MobileContainerManager.log.0','mobile_installation.log.0','AppleSupport/'],
+'/Library/Ringtones':['Marimba.m4r','Opening.m4r','Radar.m4r','Reflection.m4r','Silk.m4r','Ripples.m4r'],
+'/System':['Library/','Cryptexes/','Applications/','iOSSupport/'],
+'/System/Library':['CoreServices/','Frameworks/','PrivateFrameworks/','Caches/','LaunchDaemons/','LaunchAgents/','Fonts/','Sounds/','Extensions/','Lockdown/','Preferences/','Wallpaper/','KernelCollections/','Kernels/'],
+'/System/Library/CoreServices':['SpringBoard.app/','SystemVersion.plist','SystemVersionCompat.plist','Setup.app/','Lockdown.app/','InCallService.app/','CarPlay.app/','backboardd','mDNSResponder'],
+'/System/Library/Frameworks':['UIKit.framework/','Foundation.framework/','CoreGraphics.framework/','WebKit.framework/','Metal.framework/','CoreData.framework/','AVFoundation.framework/','CoreLocation.framework/','Security.framework/','StoreKit.framework/'],
+'/System/Library/Sounds':['Tink.caf','Tock.caf','sms-received1.caf','sms-received2.caf','lock.caf','unlock.caf','camera_shutter.caf'],
+'/System/Library/Caches':['com.apple.dyld/','com.apple.kernelcaches/','com.apple.CoreSimulator/'],
+'/System/Library/Caches/com.apple.dyld':['dyld_shared_cache_arm64e','dyld_shared_cache_arm64e.map','dyld_shared_cache_arm64e.1','dyld_shared_cache_arm64e.2'],
+'/bin':['bash','cat','chmod','cp','dd','echo','ls','mkdir','mv','ps','pwd','rm','sh','sleep','zsh'],
+'/cores':[],
+'/dev':['console','disk0','disk0s1','disk0s1s1','disk0s1s2','disk1','null','random','urandom','zero','tty','ttys000','bpf0','klog','mem'],
+'/mnt':[],
+'/sbin':['fsck','halt','mount','reboot','umount','launchd','shutdown','ifconfig','sysctl','nvram'],
+'/usr':['bin/','lib/','libexec/','local/','sbin/','share/','standalone/'],
+'/usr/bin':['curl','env','grep','killall','login','nano','scp','sed','ssh','sudo','tar','uname','uptime','vi','which','whoami','plutil','openssl'],
+'/usr/lib':['dyld','libSystem.B.dylib','libc++.1.dylib','libobjc.A.dylib','libsqlite3.dylib','libz.1.dylib','libxml2.2.dylib','system/','updates/'],
+'/usr/libexec':['lockdownd','installd','mobile_installation_proxy','securityd','keybagd','locationd','wifid','trustd','nfcd','CommCenter'],
+'/usr/local':['bin/','lib/','share/'],
+'/usr/share':['zoneinfo/','terminfo/','dict/','icu/','misc/'],
+'/private':['etc/','var/','xarts/','preboot/','Developer/'],
+'/private/etc':['fstab','hosts','passwd','master.passwd','group','profile','resolv.conf','services','shells','ttys','syslog.conf','ssh/','apache2/','asl.conf'],
+'/private/preboot':['A1B2C3D4-E5F6-7890-ABCD-0123456789AB/','Cryptexes/'],
+'/private/var':['MobileDevice/','MobileSoftwareUpdate/','containers/','db/','empty/','folders/','hardware/','installd/','keybags/','log/','logs/','mobile/','networkd/','preferences/','root/','run/','spool/','tmp/','vm/','wireless/'],
+'/private/var/containers':['Bundle/','Shared/','Data/'],
+'/private/var/containers/Bundle':['Application/','PluginKitPlugin/','VPNPlugin/'],
+'/private/var/containers/Bundle/Application':['4E3A1F20-7C9B-4B1E-A0D2-91F6C8E7B3AA/','B72D55C1-0E8F-4C37-9A41-5D6E2F0C18D4/','0F9C3E7A-AA12-4D6B-B1E5-73A8C4D92E60/'],
+'/private/var/db':['dyld/','lockdown/','timezone/','CoreDuet/','com.apple.xpc.launchd/','mds/','spotlight/','lsd/','Spotlight/','ConfigurationProfiles/','receipts/'],
+'/private/var/db/lockdown':['data_ark.plist','escrow_records/','pair_records/'],
+'/private/var/log':['asl/','com.apple.xpc.launchd/','mobile_installation.log.0','mobile_installation.log.1','wifi.log','system.log','install.log','corecaptured/','sysdiagnose/','AppleSupport/'],
+'/private/var/mobile':['Applications/','Containers/','Documents/','Downloads/','Library/','Media/','MobileSoftwareUpdate/'],
+'/private/var/mobile/Containers':['Data/','Shared/','Bundle/'],
+'/private/var/mobile/Containers/Data':['Application/','PluginKitPlugin/','InternalDaemon/'],
+'/private/var/mobile/Library':['Preferences/','Caches/','Cookies/','Logs/','Keyboard/','Safari/','SpringBoard/','Mail/','SMS/','Voicemail/','CallHistoryDB/','AddressBook/','Calendar/','Notes/','TCC/','Biome/'],
+'/private/var/mobile/Library/Preferences':['com.apple.springboard.plist','com.apple.Preferences.plist','com.apple.mobilephone.plist','com.apple.AppStore.plist','com.apple.mobilesafari.plist','com.apple.Maps.plist','com.apple.preferences.display.plist','com.apple.UIKit.pasteboard.plist','.GlobalPreferences.plist','com.vbtzxh.TWRP.plist'],
+'/private/var/mobile/Library/SMS':['sms.db','sms.db-shm','sms.db-wal','Attachments/','Drafts/'],
+'/private/var/mobile/Library/Safari':['History.db','Bookmarks.db','BrowserState.db','CloudTabs.db','SafariTabs.db','Favicons/'],
+'/private/var/mobile/Library/Caches':['com.apple.UIStatusBar/','com.apple.mobile.installation.plist','com.apple.keyboards/','MappedImageCache/','Snapshots/','com.apple.Safari/','Weather/'],
+'/private/var/mobile/Media':['DCIM/','Downloads/','PhotoData/','Recordings/','Books/','Podcasts/','iTunes_Control/','Photos/','AirFair/','general_storage/','Safari/'],
+'/private/var/mobile/Media/DCIM':['100APPLE/','101APPLE/','.MISC/'],
+'/private/var/mobile/Media/DCIM/100APPLE':['IMG_0001.HEIC','IMG_0002.HEIC','IMG_0003.JPG','IMG_0004.MOV','IMG_0005.HEIC','IMG_0006.PNG','IMG_0007.HEIC','IMG_0008.MOV'],
+'/private/var/mobile/Media/Downloads':['report.pdf','invoice_2026-11.pdf','boot_logo.zip','notes.txt','archive.zip'],
+'/private/var/mobile/Media/Recordings':['New Recording 3.m4a','New Recording 2.m4a','New Recording.m4a'],
+'/private/var/mobile/Documents':['com~apple~CloudDocs/','Inbox/'],
+'/private/var/preferences':['SystemConfiguration/','com.apple.networkd.plist','com.apple.wifi.plist','Logging/','com.apple.apsd.plist'],
+'/private/var/preferences/SystemConfiguration':['preferences.plist','NetworkInterfaces.plist','com.apple.wifi.message-tracer.plist','com.apple.airport.preferences.plist','com.apple.network.identification.plist'],
+'/private/var/root':['Library/','Media/','.bash_history','.zshrc','.ssh/'],
+'/private/var/root/Library':['Preferences/','Caches/','Logs/'],
+'/private/var/run':['lockdown/','mDNSResponder','syslog','utmpx','lockdown.sock'],
+'/private/var/tmp':['com.apple.messages/','mobile_installation_proxy','AppleSetupTemp/','cache.tmp'],
+'/private/var/wireless':['Library/','baseband_data/'],
+'/private/var/hardware':['FactoryData/','Wallet/','sensors/'],
+'/private/var/MobileSoftwareUpdate':['Controller/','MobileAsset/','SoftwareUpdate/'],
+'/private/var/installd':['Library/'],
+'/private/var/keybags':['systembag.kb','persona.kb'],
+'/private/xarts':['xarts-log.0','xarts.plist'],
+'/tmp':['com.apple.launchd.AbC123/','CoreSimulator/','swift-tmp/']
 };
-const ROOT='/sdcard';
+let ROOT='/sdcard';
+const par=p=>p.replace(/\/[^\/]+$/,'')||'/',jn=(p,n)=>(p==='/'?'':p)+'/'+n,al=p=>/^\/(var|etc|tmp)(\/|$)/.test(p)?'/private'+p:p;
 let bp=ROOT,srt='name',asc=true,q=[],qNew=false,imgSel=null,cio=null,fr=null,ins={sig:false,dig:true,reb:false},part='Boot',unlk=new Set(),addT='d';
 const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -214,14 +279,14 @@ const hp=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return h
 const kindOf=n=>n.endsWith('/')?'d':/\.zip$/i.test(n)?'z':/\.img$/i.test(n)?'i':'f';
 function metaOf(t,n,full){const h=hs(full);let b=0;if(t==='z')b=(3+h%900)*1048576;else if(t==='i')b=[32,64,96,16,8][h%5]*1048576;else if(t==='f'){if(/\.(mp4|mkv)$/i.test(n))b=(20+h%600)*1048576;else if(/\.(jpg|png)$/i.test(n))b=(300+h%5000)*1024;else if(/\.(mp3|flac)$/i.test(n))b=(2+h%30)*1048576;else b=(1+h%900)*1024}
  return{s:b,d:new Date(2026,11,5-h%340).getTime()}}
-function ents(p){const del=fsx.del[p]||[];
- const base=(FSB[p]||[]).map(n=>({n:n.replace(/\/$/,''),t:kindOf(n)})).filter(e=>!del.includes(e.n));
- const add=(fsx.add[p]||[]).map(([n,t,dd])=>({n,t,u:1,dd}));
- return base.concat(add).map(e=>{e.full=p+'/'+e.n;const m=metaOf(e.t,e.n,e.full);e.s=m.s;e.d=e.u?e.dd:m.d;return e})}
+function ents(p){const k=al(p),del=fsx.del[k]||[];
+ const base=(FSB[k]||[]).map(n=>({n:n.replace(/\/$/,''),t:kindOf(n)})).filter(e=>!del.includes(e.n));
+ const add=(fsx.add[k]||[]).map(([n,t,dd])=>({n,t,u:1,dd}));
+ return base.concat(add).map(e=>{e.full=jn(p,e.n);const m=metaOf(e.t,e.n,e.full);e.s=m.s;e.d=e.u?e.dd:m.d;return e})}
 const fmtS=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 const fmtD=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const IC={d:'<svg viewBox="0 0 24 24"><path d="M2 5h7l2 2h11v12H2z" fill="#8a8a8a"/></svg>',z:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#1b9dd9"/></svg>',i:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#6c8cff"/></svg>',f:'<svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z" fill="#9a9a9a"/></svg>',lk:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#bdbdbd"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#bdbdbd" stroke-width="2"/></svg>'};
-function brUp(){if(['install','imgsel','files'].includes(cur)&&bp!==ROOT){bp=bp.replace(/\/[^\/]+$/,'')||ROOT;draw();return true}return false}
+function brUp(){if(['install','imgsel','files'].includes(cur)&&bp!==ROOT){bp=par(bp);draw();return true}return false}
 const needPass=e=>fsx.lock[e.full]&&(e.t!=='d'||!unlk.has(e.full));
 function unlockThen(e,fn){if(needPass(e))passPrompt('Enter Passcode','"'+e.n+'" is locked. Enter its passcode to continue.',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',()=>{if(e.t==='d')unlk.add(e.full);fn()});else fn()}
 function cmp(a,b){if((a.t==='d')!==(b.t==='d'))return a.t==='d'?-1:1;let r=srt==='name'?a.n.localeCompare(b.n,undefined,{sensitivity:'base'}):srt==='date'?a.d-b.d:a.s-b.s;if(!r)r=a.n.localeCompare(b.n);return asc?r:-r}
@@ -229,7 +294,7 @@ function renderBrowser(mode){V.classList.add('bro');
  const bar=el('div','brs');[['name','Name'],['date','Date'],['size','Size']].forEach(([k,l])=>bar.appendChild(btn((srt===k?'<i class="tri">'+(asc?'\u25B2':'\u25BC')+'</i>':'')+l,()=>{if(srt===k)asc=!asc;else{srt=k;asc=true}draw()})));
  V.appendChild(bar);V.insertAdjacentHTML('beforeend','<div class="brp">'+esc(bp)+'</div>');
  const list=el('div','brl');
- if(bp!==ROOT){const u=el('div','bri');u.innerHTML='<span class="ic">'+IC.d+'</span><span class="nm">..</span>';u.onclick=()=>{bp=bp.replace(/\/[^\/]+$/,'')||ROOT;draw()};list.appendChild(u)}
+ if(bp!==ROOT){const u=el('div','bri');u.innerHTML='<span class="ic">'+IC.d+'</span><span class="nm">..</span>';u.onclick=()=>{bp=par(bp);draw()};list.appendChild(u)}
  const all=ents(bp).filter(e=>mode==='fm'||e.t==='d'||(mode==='zip'&&e.t==='z')||(mode==='img'&&e.t==='i')).sort(cmp);
  if(!all.length)list.insertAdjacentHTML('beforeend','<div class="emp">'+(mode==='fm'?'Empty folder':'Nothing to select here')+'</div>');
  all.forEach(e=>{const r=el('div','bri'),lk=fsx.lock[e.full],mt=srt==='date'?fmtD(e.d):(srt==='size'&&e.t!=='d'?fmtS(e.s):'');
@@ -239,7 +304,7 @@ function renderBrowser(mode){V.classList.add('bro');
   list.appendChild(r)});
  V.appendChild(list);
  const bt=el('div','btm2');
- if(mode==='fm'){bt.appendChild(btn('Add File / Folder',()=>go('fmadd')));bt.appendChild(btn('Reset Files',()=>go('fmreset')))}
+ if(mode==='fm'){bt.appendChild(btn('Select Storage',()=>go('storage')));bt.appendChild(btn('Add File / Folder',()=>go('fmadd')))}
  else if(mode==='zip'){bt.appendChild(btn('Select Storage',()=>go('storage')));bt.appendChild(btn('Install Image',()=>go('imgsel')))}
  else{bt.appendChild(btn('Select Storage',()=>go('storage')));bt.appendChild(btn('Install Zip',()=>back()))}
  V.appendChild(bt)}
@@ -251,17 +316,17 @@ function setPass(e,after){passPrompt('Set Passcode','Choose a passcode for "'+e.
 const askCur=(e,fn)=>passPrompt('Current Passcode','Enter the current passcode for "'+e.n+'".',v=>hp(v)===fsx.lock[e.full]?'':'Incorrect passcode',fn);
 function itemOpts(e){cio=e;SCR.iopts={t:'File Options',sub:()=>cio.n,fn:optsView};go('iopts')}
 function optsView(){const e=cio,lk=!!fsx.lock[e.full];
- V.insertAdjacentHTML('beforeend','<div class="kv"><b>Name</b><span>'+esc(e.n)+'</span></div><div class="kv"><b>Location</b><span>'+esc(e.full.replace(/\/[^\/]+$/,''))+'</span></div><div class="kv"><b>Type</b><span>'+({d:'Folder',z:'Flashable zip',i:'Partition image',f:'File'}[e.t])+'</span></div>'+(e.t==='d'?'':'<div class="kv"><b>Size</b><span>'+fmtS(e.s)+'</span></div>')+'<div class="kv"><b>Modified</b><span>'+fmtD(e.d)+'</span></div><div class="kv"><b>Passcode</b><span class="'+(lk?'lkon':'')+'">'+(lk?'Locked':'Not set')+'</span></div>');
+ V.insertAdjacentHTML('beforeend','<div class="kv"><b>Name</b><span>'+esc(e.n)+'</span></div><div class="kv"><b>Location</b><span>'+esc(par(e.full))+'</span></div><div class="kv"><b>Type</b><span>'+({d:'Folder',z:'Flashable zip',i:'Partition image',f:'File'}[e.t])+'</span></div>'+(e.t==='d'?'':'<div class="kv"><b>Size</b><span>'+fmtS(e.s)+'</span></div>')+'<div class="kv"><b>Modified</b><span>'+fmtD(e.d)+'</span></div><div class="kv"><b>Passcode</b><span class="'+(lk?'lkon':'')+'">'+(lk?'Locked':'Not set')+'</span></div>');
  const r=el('div','rows');
  if(lk){r.appendChild(btn('Change passcode',()=>askCur(e,()=>setPass(e,draw))));r.appendChild(btn('Remove passcode',()=>askCur(e,()=>{delete fsx.lock[e.full];unlk.delete(e.full);sv();addLog('Passcode removed from '+e.full);draw()})))}
  else r.appendChild(btn('Set passcode',()=>setPass(e,draw)));
- r.appendChild(btn('Delete',()=>{delItem(e);back()}));V.appendChild(r)}
-function delItem(e){const p=e.full.replace(/\/[^\/]+$/,'')||ROOT,a=fsx.add[p]||[],i=a.findIndex(x=>x[0]===e.n);
+ r.appendChild(btn('Rename',()=>go('rename')));r.appendChild(btn('Delete',()=>{delItem(e);back()}));V.appendChild(r)}
+function delItem(e){const p=al(par(e.full)),a=fsx.add[p]||[],i=a.findIndex(x=>x[0]===e.n);
  if(i>=0)a.splice(i,1);else(fsx.del[p]=fsx.del[p]||[]).push(e.n);
  [fsx.add,fsx.lock,fsx.del].forEach(o=>Object.keys(o).forEach(k=>{if(k===e.full||k.startsWith(e.full+'/'))delete o[k]}));sv();addLog('Deleted '+e.full)}
 function addView(){V.insertAdjacentHTML('beforeend','<div class="hd">New item in '+esc(bp)+'</div><input id="cn" placeholder="Name" readonly inputmode="none" data-kb="name" autocomplete="off">');
  const r=el('div','rows');[['d','Folder'],['z','Zip (.zip)'],['i','Image (.img)'],['f','File']].forEach(([t,l])=>{const b=btn('<span class="ck"></span>'+l,()=>{addT=t;[...r.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')});if(addT===t)b.classList.add('on');r.appendChild(b)});V.appendChild(r);
- V.appendChild(btn('Create',()=>{let v=($('#cn').value||'').trim().replace(/[\/:<>&"'\\]/g,'');if(!v)return;if(addT==='z'&&!/\.zip$/i.test(v))v+='.zip';if(addT==='i'&&!/\.img$/i.test(v))v+='.img';if(ents(bp).some(x=>x.n===v))return;(fsx.add[bp]=fsx.add[bp]||[]).push([v,addT,Date.now()]);sv();back()}))}
+ V.appendChild(btn('Create',()=>{let v=($('#cn').value||'').trim().replace(/[\/:<>&"'\\]/g,'');if(!v)return;if(addT==='z'&&!/\.zip$/i.test(v))v+='.zip';if(addT==='i'&&!/\.img$/i.test(v))v+='.img';if(ents(bp).some(x=>x.n===v))return;(fsx.add[al(bp)]=fsx.add[al(bp)]||[]).push([v,addT,Date.now()]);sv();back()}))}
 // ---- zip queue ----
 function qAdd(e){qNew=false;if(!q.some(x=>x.full===e.full)&&q.length<10){q.push(e);qNew=true}go('zipinfo')}
 function chkRow(k,l){const r=el('div','cb'+(ins[k]?' on':''));r.innerHTML='<span class="bx"></span><span>'+l+'</span>';r.onclick=()=>{ins[k]=!ins[k];r.classList.toggle('on')};V.appendChild(r)}
@@ -305,6 +370,12 @@ function runView(){V.classList.add('bro');V.innerHTML='<div class="pbar"><i></i>
   bt.appendChild(w);bt.appendChild(btn('Reboot System',()=>reboot('System')));V.appendChild(bt);
   if(fr.o.reb&&fr.ok)setTimeout(()=>{if(cur==='ziprun')reboot('System')},1800);return}
   put(L[i]);i++;bar.style.width=(i/L.length*100)+'%'},rnd(150,330))}
+function copyTree(o,n){const k=al(o);if(!(FSB[k]||fsx.add[k]))return;const dst=al(n);fsx.add[dst]=(fsx.add[dst]||[]).concat(ents(o).map(c=>{copyTree(c.full,jn(n,c.n));return[c.n,c.t,c.d]}))}
+function moveLocks(o,n){Object.keys(fsx.lock).forEach(k=>{if(k===o||k.startsWith(o+'/')){fsx.lock[n+k.slice(o.length)]=fsx.lock[k];delete fsx.lock[k]}})}
+SCR.rename={t:'Rename',sub:()=>cio.n,fn:()=>{V.classList.add('bro');V.insertAdjacentHTML('beforeend','<p class="p">New name for "'+esc(cio.n)+'".</p><input id="rn" readonly inputmode="none" data-kb="name" autocomplete="off"><p class="perr" id="re"></p>');const i=$('#rn');i.value=cio.n;openKb(i);
+ const ok=()=>{const v=i.value.trim().replace(/[\/\\]/g,'');if(!v||v===cio.n){$('#re').textContent='Enter a different name';return}const o=cio,dir=par(o.full);if(ents(dir).some(x=>x.n===v)){$('#re').textContent='"'+v+'" already exists';return}
+  const np=jn(dir,v);if(o.t==='d')copyTree(o.full,np);const k=al(dir);(fsx.add[k]=fsx.add[k]||[]).push([v,o.t,o.d]);moveLocks(o.full,np);delItem(o);fsx.lock=fsx.lock;sv();addLog('Renamed '+o.full+' to '+np);st.pop();back()};
+ i.onkeydown=e=>{if(e.key==='Enter')ok()};V.appendChild(btn('Rename',ok))}};
 SCR.bname={t:'Backup Name',sub:'Enter a name for this backup',fn:()=>{V.classList.add('bro');V.insertAdjacentHTML('beforeend','<p class="p">Name used for the backup folder in /sdcard/TWRP/BACKUPS/0123456789.</p><input id="bn" readonly inputmode="none" data-kb="name" autocomplete="off"><p class="perr" id="be"></p>');const i=$('#bn');i.value=bkName;openKb(i);i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();if(!v){$('#be').textContent='Name cannot be empty';return}bkName=v.replace(/[^\w.\- ]/g,'_');addLog('Backup name set to '+bkName);back()}}};
 Object.assign(SCR,{
  imgsel:{t:'Install Image',sub:'Select Image from Internal Storage (96563 MB)',fn:()=>renderBrowser('img')},
@@ -312,8 +383,8 @@ Object.assign(SCR,{
  imginfo:{t:'Install Image',sub:'Select partition to flash image',fn:imgView},
  ziprun:{get t(){return fr&&fr.kind==='img'?'Install Image':'Install Zip'},sub:()=>fr?fr.state:'',fn:runView},
  fmadd:{t:'Add File',sub:()=>bp,fn:addView},
- fmreset:{t:'Reset Files',sub:'',fn:()=>{V.insertAdjacentHTML('beforeend','<p class="p">This removes every file and folder you added, brings back the ones you deleted and clears all passcodes.</p>');V.appendChild(slider('Swipe to Reset',()=>{fsx={add:{},del:{},lock:{}};unlk.clear();bp=ROOT;sv();addLog('File manager reset');st=['main'];cur='files';draw()}))}},
- storage:{t:'Select Storage',sub:'',fn:()=>{const r=el('div','rows');[['Internal Storage (96563 MB)',1,''],['Micro SDcard (0 MB)',0,'not present'],['USB OTG (0 MB)',0,'not present']].forEach(([n,on,sm])=>{const b=btn('<span class="ck"></span>'+n,()=>{},sm);if(on)b.classList.add('on');r.appendChild(b)});V.appendChild(r)}}
+ fmreset:{t:'Reset Files',sub:'',fn:()=>{V.insertAdjacentHTML('beforeend','<p class="p">This removes every file and folder you added, brings back the ones you deleted and clears all passcodes.</p>');V.appendChild(slider('Swipe to Reset',()=>{fsx={add:{},del:{},lock:{}};unlk.clear();ROOT='/sdcard';bp=ROOT;sv();addLog('File manager reset');st=['main'];cur='files';draw()}))}},
+ storage:{t:'Select Storage',sub:'',fn:()=>{const r=el('div','rows');[['Internal Storage (96563 MB)','/sdcard',''],['iOS System (/)','/','var, private, System'],['Micro SDcard (0 MB)',0,'not present'],['USB OTG (0 MB)',0,'not present']].forEach(([n,pth,sm])=>{const b=btn('<span class="ck"></span>'+n,()=>{if(pth){ROOT=pth;bp=pth;back()}},sm);if(pth&&ROOT===pth)b.classList.add('on');r.appendChild(b)});V.appendChild(r);V.appendChild(btn('Reset Files',()=>go('fmreset')))}}
 });
 function go(id,push=true){if(push&&id!==cur)st.push(cur);cur=id;draw()}
 function back(nc){if(brUp())return;if(st.length){if(cur==='zipinfo'&&!nc&&qNew){q.pop();qNew=false}cur=st.pop();draw()}}
@@ -438,7 +509,7 @@ function kbDraw(){const L=KL[kbL];let h='';
 function kbType(ch){if(!kbEl)return;kbEl.value+=ch;kbEl.dispatchEvent(new Event('input',{bubbles:true}));if(kbShift){kbShift=false;kbDraw()}}
 function kbBack(){if(!kbEl)return;kbEl.value=kbEl.value.slice(0,-1);kbEl.dispatchEvent(new Event('input',{bubbles:true}))}
 function kbAct(a){if(a==='shift'&&kbL===0){kbShift=!kbShift;kbDraw()}else if(a==='shift'){kbType('\\')}else if(a==='back')kbBack();else if(a==='layer'){kbL^=1;kbShift=false;kbDraw()}
- else if(a==='ok'){if(kbEl&&(kbEl.dataset.kb==='term'||kbEl.dataset.kb==='pass'||kbEl.id==='bn'))kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
+ else if(a==='ok'){if(kbEl&&(kbEl.dataset.kb==='term'||kbEl.dataset.kb==='pass'||kbEl.id==='bn'||kbEl.id==='rn'))kbEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));else hideKb()}}
 let kbT=0,kbR=0,kbLong=false;
 KB.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(!k)return;e.preventDefault();k.classList.add('d');kbLong=false;clearTimeout(kbT);clearInterval(kbR);
  if(k.dataset.a==='back'){kbBack();kbT=setTimeout(()=>{kbR=setInterval(kbBack,70)},420)}
